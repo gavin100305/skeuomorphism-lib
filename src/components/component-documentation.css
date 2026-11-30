@@ -13,6 +13,7 @@
 .demo-button-variant > span {font-size:11px;color:var(--site-muted);}
 
 .doc-live-preview.preview-photo-carousel {padding:28px 18px 32px;}
+.doc-live-preview.preview-vinyl-player {padding:clamp(14px,3vw,28px);}
 .photo-demo-note {margin-top:24px !important;}
 
 .sk-project-image .stock-light {display:none;}
