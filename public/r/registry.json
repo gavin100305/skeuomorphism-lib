@@ -675,6 +675,11 @@
           "target": "@ui/skeuo-vinyl-player.tsx"
         },
         {
+          "path": "src/components/skeuomorphic/skeuo-slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeuo-slider.tsx"
+        },
+        {
           "path": "src/components/skeuomorphic/skeuo-button.tsx",
           "type": "registry:ui",
           "target": "@ui/skeuo-button.tsx"
@@ -688,6 +693,11 @@
           "path": "src/components/skeuomorphic/styles/skeuo-vinyl-player.css",
           "type": "registry:file",
           "target": "@ui/styles/skeuo-vinyl-player.css"
+        },
+        {
+          "path": "src/components/skeuomorphic/styles/skeuo-slider.css",
+          "type": "registry:file",
+          "target": "@ui/styles/skeuo-slider.css"
         },
         {
           "path": "src/components/skeuomorphic/styles/skeuo-button.css",

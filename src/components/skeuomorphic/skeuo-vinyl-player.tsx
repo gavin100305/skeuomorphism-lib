@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { SkeuoButton } from "./skeuo-button";
 import { SkeuoIcon } from "./skeuo-icons";
+import { SkeuoSlider } from "./skeuo-slider";
 import "./styles/skeuo-vinyl-player.css";
 
 export type VinylTrack = {
@@ -191,7 +192,6 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
       data-tonearm={hovering ? "hover" : needleDown ? "down" : "rest"}
       data-rack={tracks.length > 1 ? "present" : undefined}
       style={{
-        "--sk-vinyl-progress": progress,
         "--sk-vinyl-arm-progress": phase === "lift" ? liftProgress ?? 0 : progress,
         "--sk-vinyl-needle-time": `${needleTravel}ms`,
         "--sk-vinyl-arm-time": `${armSwing}ms`,
@@ -281,15 +281,17 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
 
       <div className="sk-vinyl-timeline">
         <span aria-hidden="true">{formatTime(elapsed)}</span>
-        <input
+        <SkeuoSlider
           aria-label="Playback position"
           aria-valuetext={`${formatTime(elapsed)} of ${formatTime(duration)}`}
-          type="range" min={0} max={duration || 1} step={0.1} value={Math.min(elapsed, duration)}
+          max={duration || 1}
+          step={0.1}
+          value={Math.min(elapsed, duration)}
           disabled={!duration || phase !== "idle"}
-          onChange={(event) => {
+          onValueChange={(position) => {
             const media = audio.current;
             if (!media) return;
-            media.currentTime = event.currentTarget.valueAsNumber;
+            media.currentTime = position;
             setElapsed(media.currentTime);
           }}
         />
