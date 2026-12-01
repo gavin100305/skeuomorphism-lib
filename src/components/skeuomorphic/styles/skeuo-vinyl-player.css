@@ -79,7 +79,8 @@
   inset: 3%;
   border-radius: 50%;
 }
-.sk-vinyl-player:is([data-phase="eject"], [data-phase="insert"]) .sk-vinyl-disc-carrier { visibility: hidden; }
+.sk-vinyl-disc-carrier[data-in-flight] { visibility: hidden; }
+.sk-vinyl-disc-carrier, .sk-vinyl-flight, .sk-vinyl-rack-record { container-type: inline-size; }
 .sk-vinyl-flight {
   position: absolute;
   z-index: 4;
@@ -98,7 +99,7 @@
 @keyframes sk-vinyl-flight-lift {
   0%, 100% {
     translate: 0 0;
-    filter: drop-shadow(0 2px 2px #13251d32);
+    filter: drop-shadow(0 0 0 #13251d00);
   }
   50% {
     translate: 0 -12px;
@@ -112,15 +113,15 @@
   position: relative;
   inline-size: 100%;
   block-size: 100%;
-  border: 1px solid #0b100e;
   border-radius: 50%;
+  mask-image: radial-gradient(circle closest-side, transparent 2.9%, black 3.3%);
   background:
     conic-gradient(from 17deg, transparent 17deg, #d2eddd36 40deg, transparent 71deg,
       transparent 190deg, #b2cfc14a 228deg, transparent 258deg),
     radial-gradient(circle, transparent 46%, #050706aa 46.6%, transparent 48%,
       transparent 56%, #040706aa 56.8%, transparent 58%, transparent 63%, #050806b3 63.8%, transparent 65%),
-    repeating-radial-gradient(circle, #131817 0 1px, #242e2a 1px 1.7px, #151b18 1.7px 3px);
-  box-shadow: inset 0 0 0 1px #e3f8ea25, inset 0 0 12px #0009, 0 2px 4px #0008;
+    repeating-radial-gradient(circle closest-side, #131817 0 .65%, #242e2a .65% 1.1%, #151b18 1.1% 1.9%);
+  box-shadow: inset 0 0 0 .25cqw #e3f8ea25, inset 0 0 3.5cqw #0009;
 }
 .sk-vinyl-disc-carrier .sk-vinyl-disc { animation: sk-vinyl-spin 1.8s linear infinite paused; }
 .sk-vinyl-player[data-needle="down"] .sk-vinyl-disc-carrier .sk-vinyl-disc { animation-play-state: running; }
@@ -132,15 +133,14 @@
   inline-size: 32%;
   aspect-ratio: 1;
   border-radius: 50%;
-  padding-block-end: 15%;
-  border: 1px solid #171e19a6;
+  padding-block-end: 13cqw;
   color: #fff;
   background:
     linear-gradient(145deg, #ffffff38, transparent 55%, #071e1375),
     var(--sk-vinyl-accent);
-  font: 600 clamp(8px, 2.25cqw, 13px) var(--sk-font-mono);
-  box-shadow: 0 0 0 2px #111a16, 0 1px 0 2px #c1d4c245,
-    inset 0 2px 4px #10181170, inset 0 -1px #fff7;
+  font: 600 3.4cqw var(--sk-font-mono);
+  box-shadow: 0 0 0 .6cqw #111a16, 0 .3cqw 0 .6cqw #c1d4c245,
+    inset 0 .6cqw 1.2cqw #10181170, inset 0 -.3cqw #fff7;
 }
 
 .sk-vinyl-spindle {
@@ -353,14 +353,6 @@
   background: linear-gradient(light-dark(#a9b2a9, #18231c), light-dark(#d4d9d0, #333f36));
   box-shadow: inset 0 3px 4px light-dark(#293a2f62, #030805c0),
     0 0 0 1px light-dark(#6f7e715e, #0d1711b3), 0 1px 0 1px var(--sk-vinyl-well-rim);
-}
-.sk-vinyl-rack-record .sk-vinyl-disc {
-  background: repeating-radial-gradient(circle, #131817 0 1px, #303e36 1px 2px, #18221b 2px 3px);
-  box-shadow: inset 0 0 0 1px #e3f8ea25, inset 0 0 6px #0008, 0 1px 2px #0008;
-}
-.sk-vinyl-rack-record .sk-vinyl-center, .sk-vinyl-flight .sk-vinyl-center {
-  padding: 0;
-  font-size: 0;
 }
 .sk-vinyl-rack-label { font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; }
 

@@ -18,10 +18,12 @@ export type SkeuoVinylPlayerProps = { tracks: readonly VinylTrack[]; label?: str
 type ChangePhase = "idle" | "lift" | "park" | "eject" | "insert" | "cue" | "lower";
 type RecordFlight = {
   track: VinylTrack;
+  angle: number;
   from: DOMRect;
   to: DOMRect;
   left: number;
   top: number;
+  onSettle: () => void;
 };
 const needleTravel = 340;
 const armSwing = 720;
@@ -44,6 +46,7 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
   const stage = useRef<HTMLDivElement>(null);
   const platter = useRef<HTMLDivElement>(null);
   const rack = useRef<HTMLDivElement>(null);
+  const flyingRecord = useRef<HTMLDivElement>(null);
   const pending = useRef<ReturnType<typeof setTimeout>[]>([]);
   const changing = useRef(false);
   const wantsPlayback = useRef(false);
@@ -51,6 +54,7 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<ChangePhase>("idle");
   const [flight, setFlight] = useState<RecordFlight>();
+  const [recordAngles, setRecordAngles] = useState<Record<number, number>>({});
   const [liftProgress, setLiftProgress] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -71,6 +75,20 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
       media?.pause();
     };
   }, []);
+
+  useEffect(() => {
+    const node = flyingRecord.current;
+    if (!node || !flight) return;
+    let active = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    void Promise.allSettled(node.getAnimations().map((animation) => animation.finished)).then(() => {
+      if (active) timer = setTimeout(flight.onSettle, recordSettle);
+    });
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [flight]);
 
   function stop() {
     playRequest.current++;
@@ -104,12 +122,15 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
     start(media);
   }
 
-  function moveRecord(slotIndex: number, incoming: boolean) {
+  function moveRecord(slotIndex: number, incoming: boolean, onSettle: () => void) {
     const machine = stage.current;
     const carrier = platter.current;
     const collection = rack.current;
     const slot = collection?.querySelector<HTMLElement>(`[data-record="${slotIndex}"] .sk-vinyl-rack-record`);
-    if (!machine || !carrier || !collection || !slot) return;
+    if (!machine || !carrier || !collection || !slot) {
+      onSettle();
+      return;
+    }
 
     const viewport = collection.getBoundingClientRect();
     const slotBox = slot.getBoundingClientRect();
@@ -122,8 +143,22 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
     const deckRecord = carrier.getBoundingClientRect();
     const rackRecord = slot.getBoundingClientRect();
     const [from, to] = incoming ? [rackRecord, deckRecord] : [deckRecord, rackRecord];
-    if (from.width === 0 || to.width === 0) return;
-    setFlight({ track: tracks[slotIndex], from, to, left: from.left - bounds.left, top: from.top - bounds.top });
+    if (from.width === 0 || to.width === 0) {
+      onSettle();
+      return;
+    }
+
+    let angle = recordAngles[slotIndex] ?? 0;
+    const disc = !incoming && carrier.firstElementChild;
+    if (disc) {
+      const transform = getComputedStyle(disc).transform;
+      if (transform !== "none") {
+        const { a, b } = new DOMMatrixReadOnly(transform);
+        angle = (angle + Math.atan2(b, a) * 180 / Math.PI) % 360;
+      }
+      setRecordAngles((angles) => ({ ...angles, [slotIndex]: angle }));
+    }
+    setFlight({ track: tracks[slotIndex], angle, from, to, left: from.left - bounds.left, top: from.top - bounds.top, onSettle });
   }
 
   function selectTrack(next: number, resume = wantsPlayback.current) {
@@ -153,18 +188,11 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
       return;
     }
 
-    const parkAt = needleTravel;
-    const ejectAt = parkAt + armSwing;
-    const insertAt = ejectAt + recordTravel + recordSettle;
-    const cueAt = insertAt + recordTravel + recordSettle;
-    const lowerAt = cueAt + armSwing;
-    pending.current.push(
-      setTimeout(() => setPhase("park"), parkAt),
-      setTimeout(() => { moveRecord(index, false); setPhase("eject"); }, ejectAt),
-      setTimeout(() => { moveRecord(next, true); setIndex(next); setPhase("insert"); }, insertAt),
-      setTimeout(() => { setFlight(undefined); setPhase("cue"); }, cueAt),
-      setTimeout(() => setPhase("lower"), lowerAt),
-      setTimeout(() => {
+    const cueRecord = () => {
+      setFlight(undefined);
+      setPhase("cue");
+      pending.current.push(setTimeout(() => setPhase("lower"), armSwing));
+      pending.current.push(setTimeout(() => {
         // The incoming side starts at the lead-in when the stylus lands.
         if (media.readyState > 0) media.currentTime = 0;
         media.muted = false;
@@ -172,7 +200,22 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
         changing.current = false;
         pending.current.length = 0;
         setPhase("idle");
-      }, lowerAt + needleTravel),
+      }, armSwing + needleTravel));
+    };
+
+    const insertRecord = () => {
+      setFlight(undefined);
+      setIndex(next);
+      setPhase("insert");
+      moveRecord(next, true, cueRecord);
+    };
+
+    pending.current.push(
+      setTimeout(() => setPhase("park"), needleTravel),
+      setTimeout(() => {
+        setPhase("eject");
+        moveRecord(index, false, insertRecord);
+      }, needleTravel + armSwing),
     );
   }
 
@@ -202,8 +245,8 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
         <div className="sk-vinyl-deck" aria-hidden="true">
           <span className="sk-vinyl-platter-well" />
           <div className="sk-vinyl-platter">
-            <div className="sk-vinyl-disc-carrier" ref={platter} key={track.id}>
-              <RecordDisc track={track} />
+            <div className="sk-vinyl-disc-carrier" ref={platter} key={track.id} data-in-flight={flight ? "" : undefined}>
+              <RecordDisc track={track} angle={recordAngles[index] ?? 0} />
             </div>
             <span className="sk-vinyl-spindle" />
           </div>
@@ -237,7 +280,7 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
                   onClick={() => selectTrack(slot)}
                 >
                   <span className="sk-vinyl-rack-record" aria-hidden="true">
-                    {slot !== index && <RecordDisc track={record} />}
+                    {slot !== index && <RecordDisc track={record} angle={recordAngles[slot] ?? 0} />}
                   </span>
                   <span className="sk-vinyl-rack-label">{record.title}</span>
                 </button>
@@ -246,7 +289,7 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
           </div>
         )}
         {flight && (
-          <div key={phase} className="sk-vinyl-flight" aria-hidden="true" style={{
+          <div key={phase} ref={flyingRecord} className="sk-vinyl-flight" aria-hidden="true" style={{
             left: flight.left,
             top: flight.top,
             width: flight.from.width,
@@ -254,7 +297,7 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
             "--sk-vinyl-flight-y": `${flight.to.top + flight.to.height / 2 - flight.from.top - flight.from.height / 2}px`,
             "--sk-vinyl-flight-scale": flight.to.width / flight.from.width,
           } as CSSProperties}>
-            <RecordDisc track={flight.track} />
+            <RecordDisc track={flight.track} angle={flight.angle} />
           </div>
         )}
       </div>
@@ -315,9 +358,12 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
   );
 }
 
-function RecordDisc({ track }: { track: VinylTrack }) {
+function RecordDisc({ track, angle }: { track: VinylTrack; angle: number }) {
   return (
-    <span className="sk-vinyl-disc" style={{ "--sk-vinyl-accent": track.labelColor ?? "var(--sk-accent)" } as CSSProperties}>
+    <span className="sk-vinyl-disc" style={{
+      "--sk-vinyl-accent": track.labelColor ?? "var(--sk-accent)",
+      rotate: `${angle}deg`,
+    } as CSSProperties}>
       <span className="sk-vinyl-center">33⅓</span>
     </span>
   );
