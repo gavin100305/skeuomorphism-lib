@@ -33,7 +33,7 @@ export function ButtonSoundEffects({ children }: {children: ReactNode}) {
   return <SkeuoSoundProvider enabled={enabled} onSound={playButtonSound} onTurnSound={playRimTurnSound}
     onKnobSound={playKnobTurnSound} onSelectionSound={playSelectionSound}>{children}</SkeuoSoundProvider>;
 }
-export function SoundToggle() {
+export function SoundToggle({ className = "docs-theme-toggle" }: { className?: string } = {}) {
   const enabled = useInterfaceSoundEnabled();
-  return <button type="button" className="docs-theme-toggle" data-sound="off" aria-label={enabled ? "Mute interface sounds" : "Enable interface sounds"} aria-pressed={enabled} onClick={() => { const next = !enabled; fallbackEnabled = next; try { localStorage.setItem(SOUND_KEY, next ? "on" : "off"); } catch {} window.dispatchEvent(new Event("skeuomorphism-sound-change")); }}><Icon name={enabled ? "volume" : "muted"} size={17} /></button>;
+  return <button type="button" className={className} data-sound="off" aria-label={enabled ? "Mute interface sounds" : "Enable interface sounds"} aria-pressed={enabled} onClick={() => { const next = !enabled; fallbackEnabled = next; try { localStorage.setItem(SOUND_KEY, next ? "on" : "off"); } catch {} window.dispatchEvent(new Event("skeuomorphism-sound-change")); }}><Icon name={enabled ? "volume" : "muted"} size={17} /></button>;
 }

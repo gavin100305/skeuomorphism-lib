@@ -4,11 +4,11 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Icon } from "./icons";
-import { SoundToggle } from "./button-sound-effects";
+import Hero from "./hero/Hero";
+import DeskNav from "./hero/DeskNav";
 import { SkeuoSlider as Slider } from "./skeuomorphic/skeuo-slider";
 import { SkeuoInput as Input } from "./skeuomorphic/skeuo-input";
 import { SkeuoTabs as Tabs } from "./skeuomorphic/skeuo-tabs";
-import { DemoThemeButton } from "./demo-theme-button";
 import { SkeuoButton as Button } from "./skeuomorphic/skeuo-button";
 import { ObjectShowcase, ComponentCarousel, ProjectPreview } from "./landing-showcase";
 import { CodeExample } from "./landing-code";
@@ -52,39 +52,15 @@ function ComponentCard({ title, number, slug, children, wide = false }: { title:
   return <article className={`component-card ${wide ? "wide" : ""}`}><div className="component-stage">{children}</div><div className="component-caption"><h3><Link href={`/docs/${slug}`} aria-label={`${title} documentation`}>{title}<Icon name="diagonal" size={13} /></Link></h3><span>{number}</span></div></article>;
 }
 export default function Landing() {
-  const [menu, setMenu] = useState(false);
   const [messageSent, setMessageSent] = useState(false);
   useScrollReveal();
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header id="top" className="site-header">
-      <div className="header-inner">
-        <Link href="/" className="brand"><Mark /><span>skeuomorphism<span className="brand-period">.</span></span></Link>
-        <nav id="primary-nav" className={menu ? "nav-links open" : "nav-links"} aria-label="Main navigation">
-          <Link href="/docs#components" onClick={() => setMenu(false)}>Components</Link>
-          <Link href="/templates" onClick={() => setMenu(false)}>Templates</Link>
-          <Link href="/docs" onClick={() => setMenu(false)}>Docs</Link>
-          <Link className="mobile-start" href="/docs#getting-started" onClick={() => setMenu(false)}>Get started <Icon name="arrow" size={14} /></Link>
-        </nav>
-        <div className="header-actions">
-          <Link className="nav-start" href="/docs#getting-started">Get started <Icon name="arrow" size={14} /></Link>
-          <a href={repo} target="_blank" rel="noreferrer" className="github-link" aria-label="GitHub repository"><Icon name="github" size={18} /></a>
-          <SoundToggle />
-          <DemoThemeButton variant="round" />
-          <button className="mobile-menu" aria-label="Toggle navigation" aria-controls="primary-nav" aria-expanded={menu} onClick={() => setMenu(!menu)}><Icon name={menu ? "close" : "menu"} /></button>
-        </div>
-      </div>
-    </header>
+    <span id="top" />
+    <DeskNav repo={repo} />
     <main id="main">
-      <section className="hero section-shell">
-        <div className="hero-woven-disc" aria-hidden="true" />
-        <div className="hero-note">Tactile components for the web</div>
-        <h1>Interfaces you can<br />almost <span>feel.</span></h1>
-        <p className="hero-description">An open-source skeuomorphic UI library for React and React Native.</p>
-        <div className="hero-actions"><Link className="tactile primary" href="/docs#components">Explore components <Icon name="arrow" /></Link><Link className="text-link" href="/docs#getting-started">Get started <Icon name="diagonal" size={15} /></Link></div>
-        <div className="hero-footnote"><span>React</span><span>TypeScript</span><span>Tailwind CSS</span></div>
-        <ObjectShowcase />
-      </section>
+      <Hero />
+      <div className="section-shell desk-showcase"><ObjectShowcase /></div>
       <section id="components" className="components-section section-shell">
         <div className="section-intro" data-reveal><div><span className="eyebrow">THE BUILDING BLOCKS</span><h2>Small details.<br />A tangible difference.</h2></div><p>Familiar components, with a little more character.<br />Press, toggle, slide. Feel the difference yourself.</p></div>
         <ComponentCarousel>

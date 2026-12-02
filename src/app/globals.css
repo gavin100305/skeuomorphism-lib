@@ -28,8 +28,18 @@ html[data-theme="dark"] {
 }
 @theme inline { --font-sans: var(--font-geist-sans); --font-mono: var(--font-geist-mono); }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-geist-sans), Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  background: var(--bg);
+}
+body {
+  margin: 0;
+  isolation: isolate;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
 button, input, textarea { font: inherit; }
 button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
@@ -341,10 +351,9 @@ html[data-theme="dark"] { --accent: #9ab5a6; --accent-bright: #bbcec2; --accent-
 @media(max-width:600px) { .example-content .highlighted-code { font-size: 11px; } }
 
 /* Forest-green detailing on the original white and black canvas. */
-:root { --accent: #365e50; --accent-bright: #487b68; --accent-base: #213c32; --accent-ink: #fff; --accent-edge: #294b3e; --texture-ink: #20171008; --quote-tint: #365e5009; }
-html[data-theme="dark"] { --accent: #9ab5a6; --accent-bright: #bbcec2; --accent-base: #4d6558; --accent-ink: #14251c; --accent-edge: #6f8a79; --texture-ink: #ffffff0d; --quote-tint: #9ab5a610; }
-@media(prefers-color-scheme:dark) { html:not([data-theme="light"]) { --accent: #9ab5a6; --accent-bright: #bbcec2; --accent-base: #4d6558; --accent-ink: #14251c; --accent-edge: #6f8a79; --texture-ink: #ffffff0d; --quote-tint: #9ab5a610; } }
-body { background-image: repeating-linear-gradient(113deg,transparent 0 3px,var(--texture-ink) 3px 4px,transparent 4px 7px),repeating-linear-gradient(23deg,transparent 0 5px,var(--texture-ink) 5px 6px,transparent 6px 11px); }
+:root { --accent: #365e50; --accent-bright: #487b68; --accent-base: #213c32; --accent-ink: #fff; --accent-edge: #294b3e; --quote-tint: #365e5009; }
+html[data-theme="dark"] { --accent: #9ab5a6; --accent-bright: #bbcec2; --accent-base: #4d6558; --accent-ink: #14251c; --accent-edge: #6f8a79; --quote-tint: #9ab5a610; }
+@media(prefers-color-scheme:dark) { html:not([data-theme="light"]) { --accent: #9ab5a6; --accent-bright: #bbcec2; --accent-base: #4d6558; --accent-ink: #14251c; --accent-edge: #6f8a79; --quote-tint: #9ab5a610; } }
 .site-header { position: relative; top: auto; background: transparent; }
 
 /* Compact quote plates with a restrained warm cast. */
@@ -433,36 +442,6 @@ body { background-image: repeating-linear-gradient(113deg,transparent 0 3px,var(
 @media(max-width:800px) { .hero { padding-top: 30px; } }
 @media(max-width:600px) { .hero { padding-top: 24px; } }
 
-/* A woven, recessed medallion behind the introduction. */
-:root { --texture-ink: #2017100a; --hero-weave: #24251e15; --disc-face: #f5f5f1; --disc-rim: #ffffff; --disc-shade: #00000019; }
-html[data-theme="dark"] { --texture-ink: #ffffff12; --hero-weave: #dfe9e62a; --disc-face: #101311; --disc-rim: #ffffff27; --disc-shade: #000000b3; }
-@media(prefers-color-scheme:dark) { html:not([data-theme="light"]) { --texture-ink: #ffffff12; --hero-weave: #dfe9e62a; --disc-face: #101311; --disc-rim: #ffffff27; --disc-shade: #000000b3; } }
-.hero { position: relative; isolation: isolate; }
-.hero > :is(.hero-note, h1, .hero-description, .hero-actions, .hero-footnote, .object-showcase) {
-  position: relative;
-  z-index: 1;
-}
-.hero-woven-disc {
-  position: absolute; z-index: 0; pointer-events: none;
-  width: min(550px,70vw); aspect-ratio: 1; top: -8px; left: 50%; transform: translateX(-50%);
-  transform-origin: center;
-  border-radius: 50%; border: 1px solid var(--disc-rim);
-  background-color: var(--disc-face);
-  background-image: repeating-linear-gradient(113deg,transparent 0 3px,var(--hero-weave) 3px 4px,transparent 4px 7px),repeating-linear-gradient(23deg,transparent 0 5px,var(--hero-weave) 5px 6px,transparent 6px 11px);
-  box-shadow: inset 0 24px 35px var(--disc-shade),inset 9px 8px 20px var(--disc-shade),inset -3px -4px 6px var(--disc-rim),0 1px 0 var(--disc-rim),0 6px 15px var(--shadow);
-  animation: woven-disc-reveal 2.6s cubic-bezier(.22,.65,.2,1) .25s both;
-}
-.hero-woven-disc::after { content: ""; position: absolute; inset: 8px; border: 1px solid var(--disc-rim); border-radius: inherit; box-shadow: inset 0 5px 10px var(--disc-shade),inset 0 -1px 1px var(--disc-rim); opacity: .7; }
-@keyframes woven-disc-reveal {
-  from { opacity: 0; transform: translateX(-50%) scale(0); }
-  14% { opacity: 1; }
-  to { opacity: 1; transform: translateX(-50%) scale(1); }
-}
-@media(min-width:1600px) { .hero-woven-disc { width: 590px; top: -8px; } }
-@media(max-width:800px) { .hero-woven-disc { width: min(520px,88vw); top: -5px; } }
-@media(max-width:600px) { .hero-woven-disc { width: min(94vw,440px); top: 5px; } }
-@media(prefers-reduced-motion:reduce) { .hero-woven-disc { animation: none; opacity: 1; transform: translateX(-50%) scale(1); } }
-
 /* Keep landing sections connected without horizontal separators. */
 .blocks-section, .testimonials-section, .closing, .site-footer, .footer-bottom, :is(.showcase-footer,.sk-showcase-footer) { border-top: 0; }
 .testimonials-section { padding-bottom: 24px; }
@@ -495,7 +474,6 @@ html[data-theme="dark"] { --texture-ink: #ffffff12; --hero-weave: #dfe9e62a; --d
 
 @media (prefers-reduced-motion: no-preference) {
   :is(
-    #main > .hero > :is(.hero-note, h1, .hero-description, .hero-actions, .hero-footnote),
     #docs-workspace > :is(.doc-component-heading, .native-catalog-heading, .template-index-hero),
     #docs-workspace > :is(.doc-section:not(:has(.doc-component-index)):nth-child(-n+4), .native-catalog-toolbar, .native-catalog-count),
     #docs-workspace > :is(.native-component-flow, .native-detail-grid) > #preview,
@@ -509,7 +487,6 @@ html[data-theme="dark"] { --texture-ink: #ffffff12; --hero-weave: #dfe9e62a; --d
   }
 
   :is(
-    #main > .hero > .hero-description,
     #docs-workspace > :is(.doc-section, .native-catalog-toolbar, .native-catalog-count),
     #docs-workspace > .doc-section:has(.doc-component-index) > :is(h2, p),
     #docs-workspace .template-section-heading,
@@ -519,7 +496,6 @@ html[data-theme="dark"] { --texture-ink: #ffffff12; --hero-weave: #dfe9e62a; --d
   }
 
   :is(
-    #main > .hero > :is(.hero-actions, .hero-footnote),
     #docs-workspace > :is(.native-component-flow, .native-detail-grid) > #preview,
     #sk-template-main > :nth-child(3)
   ) {
