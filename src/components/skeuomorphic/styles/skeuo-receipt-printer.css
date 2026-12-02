@@ -1,0 +1,278 @@
+@import "./skeuo-base.css";
+
+.sk-receipt-printer {
+  --sk-receipt-paper: #fcf9ef;
+  --sk-receipt-side: clamp(13px, 4vw, 22px);
+  --sk-receipt-stock-width: calc(86% - 15.48px);
+  --sk-receipt-housing: color-mix(in srgb, var(--sk-surface) 94%, #bca67e);
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 360px);
+  min-height: 213px;
+  padding: 114px var(--sk-receipt-side) 24px;
+}
+
+.sk-receipt-printer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 213px;
+  border: 1px solid var(--sk-key-edge);
+  border-radius: 30px 30px 25px 25px;
+  background:
+    linear-gradient(105deg, var(--sk-highlight), transparent 16% 86%, var(--sk-shadow)),
+    linear-gradient(to bottom, var(--sk-surface-raised), var(--sk-receipt-housing) 65%, var(--sk-base));
+  box-shadow: inset 0 2px 1px var(--sk-highlight), inset 0 -5px 6px var(--sk-shadow),
+    0 3px 0 var(--sk-key-base), 0 4px 0 var(--sk-key-edge), 0 12px 22px var(--sk-shadow);
+  pointer-events: none;
+}
+
+.sk-receipt-roll-bay {
+  --sk-receipt-roll-travel: 0px;
+  position: absolute;
+  inset: 13px var(--sk-receipt-side) auto;
+  height: 91px;
+  isolation: isolate;
+  border: 1px solid #1d241f;
+  border-radius: 17px 17px 10px 10px;
+  background: linear-gradient(#202723, #485149 66%, #222a24);
+  box-shadow: 0 0 0 2px var(--sk-key-base), 0 2px 0 2px var(--sk-highlight);
+  overflow: hidden;
+}
+
+.sk-receipt-roll-bay::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(158deg, #fcfff728 0%, #f7fff60e 34%, transparent 35% 71%, #151f171a);
+  box-shadow: inset 0 2px 6px #101810c9, inset 0 -5px 7px #131d16b0;
+  pointer-events: none;
+}
+
+.sk-receipt-leader {
+  position: absolute;
+  inset: 56px 0 -1px;
+  width: var(--sk-receipt-stock-width);
+  margin-inline: auto;
+  background:
+    repeating-linear-gradient(0deg, #a18d6218 0 1px, transparent 1px 15px) 0 var(--sk-receipt-roll-travel),
+    linear-gradient(#94866d 0%, #e1d6bf 34%, #f7f1e2 70%, #b4ac98);
+  box-shadow: inset 1px 0 #9c90776b, inset -1px 0 #9c90776b;
+}
+
+.sk-receipt-spool {
+  position: absolute;
+  z-index: 1;
+  inset: 6px 0 auto;
+  width: var(--sk-receipt-stock-width);
+  height: 65px;
+  margin-inline: auto;
+  border: 1px solid #b1a187;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse 72% 30% at 49% 26%, #fffef6b3, transparent 100%),
+    linear-gradient(to bottom, #ac9c7b 0%, #e7dcc5 10%, #fff8e9 24%,
+      #f4ead7 49%, #ddceb0 72%, #b6a383 89%, #908265);
+  box-shadow: inset 2px 0 #fff8df5c, inset -2px 0 #fff8df5c,
+    0 3px 2px #30281d66, 0 6px 9px #211b1677;
+  overflow: hidden;
+}
+
+.sk-receipt-spool::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, transparent 58%, #77674651 59%, #fff8eaa6 61%, transparent 65%) 0 var(--sk-receipt-roll-travel) / 100% 58px,
+    repeating-linear-gradient(to bottom, #83734f12 0 .5px, transparent .5px 9px) 0 var(--sk-receipt-roll-travel);
+  mask-image: linear-gradient(transparent, #000 19% 86%, transparent);
+}
+
+.sk-receipt-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.sk-receipt-console {
+  position: relative;
+  display: grid;
+  padding-bottom: 2px;
+}
+
+.sk-receipt-light {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(100% + 14px);
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border: 2px solid #3e5241;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #e6f6bf, #76a15a 72%);
+  box-shadow: inset 0 1px #e0eeb680, 0 0 0 2px var(--sk-base), 0 2px 0 2px var(--sk-highlight);
+}
+
+.sk-receipt-print {
+  min-width: 90px;
+  min-height: 39px;
+  padding: 5px 16px;
+  border: 1px solid var(--sk-accent-edge);
+  border-radius: 9px;
+  background: linear-gradient(155deg, var(--sk-accent-bright), var(--sk-accent) 67%);
+  color: var(--sk-accent-ink);
+  box-shadow: inset 0 1px #ffffff56, inset 0 -2px #0002,
+    0 3px var(--sk-accent-base), 0 4px var(--sk-accent-edge), 0 6px 7px #0002;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.sk-receipt-print:active:not(:disabled),
+.sk-receipt-printer[data-phase="pressing"] .sk-receipt-print {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px #ffffff35, 0 1px var(--sk-accent-base);
+}
+
+.sk-receipt-printer:not([data-phase="pressing"]) .sk-receipt-print:disabled { opacity: .68; }
+
+.sk-receipt-cutter {
+  position: relative;
+  z-index: 2;
+  margin-top: 11px;
+  padding: 5px 8px 4px;
+  border: 1px solid var(--sk-key-edge);
+  border-radius: 12px;
+  background: linear-gradient(var(--sk-surface-raised), var(--sk-key-base));
+  box-shadow: inset 0 1px var(--sk-highlight), 0 3px 3px var(--sk-shadow);
+}
+
+.sk-receipt-slot {
+  position: relative;
+  height: 17px;
+  border: 1px solid #141512;
+  border-radius: 6px;
+  background: linear-gradient(#090b09, #252923 55%, #11130f);
+  box-shadow: inset 0 2px 4px #000b, 0 0 0 3px var(--sk-key-base),
+    0 2px 0 3px var(--sk-highlight);
+}
+
+.sk-receipt-roll {
+  position: absolute;
+  inset: 5px calc(7% - 1px) -3px;
+  background: linear-gradient(#b9b1a0, #e9e4d7 80%);
+}
+
+.sk-receipt-roll::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 3px;
+  background: conic-gradient(from 315deg at 50% 100%, #e9e4d7 0 90deg, transparent 0) 0 0 / 6px 3px;
+}
+
+.sk-receipt-slot::after {
+  content: "";
+  position: absolute;
+  inset: auto 8% 0;
+  height: 4px;
+  background: conic-gradient(from 315deg at 50% 100%, #d4d2c8 0 90deg, transparent 0) 0 0 / 6px 4px;
+}
+
+.sk-receipt-sheet-motion {
+  position: relative;
+  z-index: 1;
+  width: var(--sk-receipt-stock-width);
+  margin: -9px auto 0;
+  --sk-receipt-crease: 0;
+  --sk-receipt-rip-left: 100%;
+  --sk-receipt-rip-right: 0%;
+  transform-origin: top center;
+}
+
+.sk-receipt-printer[data-phase="feeding"] .sk-receipt-sheet {
+  clip-path: inset(100% -18px -18px);
+}
+
+.sk-receipt-sheet {
+  position: relative;
+  padding: 21px clamp(10px, 7%, 24px) 3px;
+  background:
+    linear-gradient(115deg, transparent 28%, rgb(132 117 84 / calc(var(--sk-receipt-crease) * .24)) 66%, rgb(255 255 255 / var(--sk-receipt-crease))),
+    radial-gradient(ellipse at 98% 100%, #ad9b7140, transparent 20%),
+    repeating-linear-gradient(107deg, #67583a08 0 .5px, transparent .5px 3px),
+    repeating-linear-gradient(7deg, #75644108 0 .5px, transparent .5px 4px),
+    linear-gradient(#e9e4d7, var(--sk-receipt-paper) 22px);
+  color: #2b2a25;
+  box-shadow: inset 1px 0 #fffc, inset -1px 0 #776c491c,
+    0 1px 2px #25221726, 0 9px 16px -8px #22201966;
+  font: 12px/1.55 var(--sk-font-mono);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sk-receipt-sheet::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 4px;
+  clip-path: inset(0 var(--sk-receipt-rip-right) 0 var(--sk-receipt-rip-left));
+  background: conic-gradient(from 135deg at 50% 0, #e9e4d7 0 90deg, transparent 0) 0 0 / 6px 4px;
+}
+
+.sk-receipt-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 4px;
+  background: conic-gradient(from 315deg at 50% 100%, var(--sk-receipt-paper) 0 90deg, transparent 0) 0 0 / 6px 4px;
+}
+
+.sk-receipt-printer:is([data-phase="ready"], [data-phase="loose"]) .sk-receipt-sheet {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.sk-receipt-printer:is([data-phase="ready"], [data-phase="loose"]) .sk-receipt-sheet:active { cursor: grabbing; }
+
+.sk-receipt-grip {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 38px;
+}
+
+.sk-receipt-tear {
+  min-height: 38px;
+  padding: 0 2px 0 10px;
+  border: 0;
+  background: transparent;
+  color: #40574a;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sk-receipt-tear:active { cursor: grabbing; }
+.sk-receipt-tear:focus-visible { outline-color: #40574a; }
+
+.sk-receipt-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sk-receipt-print { transition: transform 75ms ease-out, box-shadow 75ms ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-receipt-printer[data-phase="pressing"] .sk-receipt-print { transform: none; }
+}
