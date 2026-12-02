@@ -144,12 +144,6 @@
   );
   mask-composite: intersect;
 }
-.desk-showcase {
-  position: relative;
-}
-.desk-showcase > .object-showcase {
-  margin-top: clamp(30px, 3.3vw, 50px);
-}
 .desk-artwork-foil {
   display: block;
   width: 100%;
