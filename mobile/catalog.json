@@ -135,6 +135,15 @@
     "example": "<SkeuoBottomSheet open={open} onOpenChange={setOpen} title=\"Your options\">Your content</SkeuoBottomSheet>"
   },
   {
+    "slug": "vinyl-player",
+    "name": "Vinyl Player",
+    "group": "Signature",
+    "description": "Drag the needle onto a record to play it, or use the transport and record rack.",
+    "file": "skeuo-vinyl-player.tsx",
+    "export": "SkeuoVinylPlayer",
+    "example": "<SkeuoVinylPlayer tracks={[{ id: \"side-a\", title: \"Side A\", src: require(\"./side-a.m4a\") }]} />"
+  },
+  {
     "slug": "photo-carousel",
     "name": "Photo carousel",
     "group": "Signature",

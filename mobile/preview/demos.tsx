@@ -1,11 +1,21 @@
 import React,{useState} from 'react';
 import {Platform,StyleSheet,Text,View} from 'react-native';
 import {SkeuoButton,SkeuoIconButton,SkeuoInput,SkeuoSwitch,SkeuoCheckbox,SkeuoRadioGroup,SkeuoSlider,SkeuoRotaryKnob,SkeuoStepper,SkeuoTabs,SkeuoCard,SkeuoBadge,SkeuoDialog,SkeuoBottomSheet,SkeuoKeyButton,SkeuoPhotoCarousel,SkeuoProgressRings,SkeuoTimer,useSkeuo} from '../components/skeuomorphic';
+import { SkeuoVinylPlayer, type VinylTrack } from '../components/skeuomorphic/skeuo-vinyl-player';
 import {SkeuoBottomBar} from '../components/skeuomorphic/skeuo-bottom-bar';
 import {SummaryCard} from '../components/skeuomorphic/blocks/summary-card';
 import {TransactionList} from '../components/skeuomorphic/blocks/transaction-list';
 import {HabitList} from '../components/skeuomorphic/blocks/habit-list';
 import {ActivityChart} from '../components/skeuomorphic/blocks/activity-chart';
+// Metro resolves bundled audio assets from static require calls.
+/* eslint-disable @typescript-eslint/no-require-imports */
+const vinylTracks: VinylTrack[] = [
+  { id: 'window-light', title: 'Window Light', src: require('../assets/vinyl/window-light.wav'), labelColor: '#4d735e' },
+  { id: 'low-orbit', title: 'Low Orbit', src: require('../assets/vinyl/low-orbit.wav'), labelColor: '#4d637b' },
+  { id: 'green-room', title: 'Green Room', src: require('../assets/vinyl/green-room.wav'), labelColor: '#895d49' },
+];
+/* eslint-enable @typescript-eslint/no-require-imports */
+
 export function NativeDemo({slug}:{slug:string}){const {colors:c}=useSkeuo();const [enabled,setEnabled]=useState(true);const [value,setValue]=useState('week');const [volume,setVolume]=useState(65);const [tab,setTab]=useState('home');const [open,setOpen]=useState(false);const [count,setCount]=useState(0);const [knob,setKnob]=useState(68);const [quantity,setQuantity]=useState(3);const options=[{value:'week',label:'Week'},{value:'month',label:'Month'}];const items=[{value:'home',label:'Home'},{value:'transactions',label:'Payments'},{value:'analysis',label:'Analysis'},{value:'profile',label:'Profile'}];let content:React.ReactNode;
 if (slug.startsWith('bottom-bar-')) {
   content = (
@@ -45,6 +55,13 @@ case 'tabs':content=<><SkeuoTabs label="Period" value={value} onValueChange={set
 case 'card':content=<SkeuoCard><Text style={{color:c.ink,fontSize:23,fontWeight:'500'}}>A place for your ideas.</Text><Text style={{color:c.muted,lineHeight:22}}>A fine edge. A little depth. Enough room for what matters.</Text><SkeuoButton onPress={()=>setCount(count+1)}>Make something</SkeuoButton></SkeuoCard>;break;
 case 'badge':content=<View style={{flexDirection:'row',flexWrap:'wrap',justifyContent:'center',gap:10}}><SkeuoBadge>In progress</SkeuoBadge><SkeuoBadge>Made with care</SkeuoBadge></View>;break;
 case 'dialog':case 'bottom-sheet':{const Panel=slug==='dialog'?SkeuoDialog:SkeuoBottomSheet;content=<><SkeuoButton onPress={()=>setOpen(true)}>{slug==='dialog'?'Open dialog':'Open bottom sheet'}</SkeuoButton><Panel open={open} onOpenChange={setOpen} title="A little moment."><Text style={{color:c.muted,lineHeight:22}}>A quiet place for the next decision. The same materials, all the way through.</Text></Panel></>;break;}
+case 'vinyl-player': {
+  const hostedPreview = Platform.OS === 'web' && window.location.pathname.startsWith('/native-preview/');
+  content = <SkeuoVinylPlayer tracks={hostedPreview
+    ? vinylTracks.map(track => ({ ...track, src: '/sounds/vinyl/' + track.id + '.wav' }))
+    : vinylTracks} />;
+  break;
+}
 case 'photo-carousel': {
   const hostedPreview = Platform.OS === 'web' && window.location.pathname.startsWith('/native-preview/');
   content = <SkeuoPhotoCarousel items={[

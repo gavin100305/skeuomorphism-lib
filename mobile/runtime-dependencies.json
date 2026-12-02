@@ -56,6 +56,13 @@
     "expo-haptics",
     "expo-linear-gradient"
   ],
+  "vinyl-player": [
+    "@react-native-community/slider",
+    "expo-audio",
+    "expo-linear-gradient",
+    "react-native-svg",
+    "expo-haptics"
+  ],
   "photo-carousel": [
     "react-native-svg",
     "expo-linear-gradient",
