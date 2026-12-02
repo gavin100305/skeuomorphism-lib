@@ -21,3 +21,4 @@ export { SkeuoProgressRings, type ProgressRing } from "./skeuo-progress-rings";
 export { SkeuoTimer } from "./skeuo-timer";
 
 export { SkeuoVinylPlayer, type SkeuoVinylPlayerProps, type VinylTrack } from "./skeuo-vinyl-player";
+export { SkeuoReceiptPrinter, type SkeuoReceiptPrinterProps } from "./skeuo-receipt-printer";
