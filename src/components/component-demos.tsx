@@ -2,6 +2,7 @@
 import { SkeuoProvider } from "./skeuomorphic/skeuo-provider";
 import { SkeuoSoundProvider } from "./skeuomorphic/skeuo-sound-provider";
 import { useState } from "react";
+import { vinylTracks } from "@/data/vinyl-tracks";
 import { SkeuoPhotoCarousel as PhotoCarousel } from "./skeuomorphic/skeuo-photo-carousel";
 import { SkeuoKeyButton as KeyButton } from "./skeuomorphic/skeuo-key-button";
 import { DemoThemeButton as ThemeButton } from "./demo-theme-button";
@@ -21,7 +22,7 @@ import { SkeuoContributionCalendar as ContributionCalendar, type ContributionDay
 import { SkeuoContactForm as ContactForm } from "./skeuomorphic/skeuo-contact-form";
 import { SkeuoExperienceTabs as ExperienceTabs } from "./skeuomorphic/skeuo-experience-tabs";
 import { SkeuoFocusTimer as FocusTimer } from "./skeuomorphic/skeuo-focus-timer";
-import { SkeuoVinylPlayer, type VinylTrack } from "./skeuomorphic/skeuo-vinyl-player";
+import { SkeuoVinylPlayer } from "./skeuomorphic/skeuo-vinyl-player";
 import { SkeuoTestimonialCarousel as TestimonialCarousel } from "./skeuomorphic/skeuo-testimonial-carousel";
 import { Icon } from "./icons";
 import { SkeuoRotaryKnob } from "./skeuomorphic/skeuo-rotary-knob";
@@ -52,12 +53,6 @@ const radioSamples = [
   ...sample,
   options: sample.options.map((label) => ({ value: label, label })),
 }));
-
-const vinylTracks: VinylTrack[] = [
-  { id: "window-light", title: "Window Light", src: "/sounds/vinyl/window-light.wav", labelColor: "#4d735e" },
-  { id: "low-orbit", title: "Low Orbit", src: "/sounds/vinyl/low-orbit.wav", labelColor: "#4d637b" },
-  { id: "green-room", title: "Green Room", src: "/sounds/vinyl/green-room.wav", labelColor: "#895d49" },
-];
 
 function RadioGroupDemo() {
   const [sample, setSample] = useState(radioSamples[1]);
