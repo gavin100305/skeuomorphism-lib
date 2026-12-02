@@ -1,46 +1,67 @@
 "use client";
+
+import { useState } from "react";
 import Link from "next/link";
-
-import { useEffect, useRef, useState } from "react";
+import { siteUrl } from "@/lib/seo";
+import nativeDependencies from "../../mobile/runtime-dependencies.json";
+import { CodeBlock } from "./code-block";
 import { Icon } from "./icons";
-import { SkeuoButton as Button } from "./skeuomorphic/skeuo-button";
+import { SkeuoTabs } from "./skeuomorphic/skeuo-tabs";
+import "./landing-code.css";
 
-const example = `import { SkeuoButton } from "@/components/ui/skeuo-button";
+const quickstarts = [
+  {
+    value: "web",
+    label: "React web",
+    prerequisite: "Run in a React project configured for shadcn.",
+    command: `npx shadcn@4.22.1 add ${siteUrl}/r/skeuo-button.json`,
+    example: `import { SkeuoButton } from "@/components/ui/skeuo-button";
 
-export function SaveButton() {
-  return (
-    <SkeuoButton variant="primary">
-      Save to collection
-    </SkeuoButton>
-  );
-}`;
+// In your component
+<SkeuoButton variant="primary">Save changes</SkeuoButton>`,
+    guide: "/docs#getting-started",
+    guideLabel: "Web setup guide",
+  },
+  {
+    value: "native",
+    label: "React Native",
+    prerequisite: "Run in an Expo project set up with React Native Reusables and NativeWind.",
+    command: `npx expo install ${nativeDependencies.button.join(" ")}
+npx --yes --package=shadcn@4.22.1 -- shadcn add ${siteUrl}/r/native/button.json`,
+    example: `import { SkeuoButton } from "@/components/ui/skeuo-native/skeuo-button";
 
-function HighlightedCode() {
-  const tokens = example.split(/("[^"\n]*"|\b(?:import|from|export|function|return)\b|\b(?:Button|SaveButton)\b|\bvariant\b|[<>{}\/();=])/g);
-  return <pre className="highlighted-code"><code>{tokens.map((token, i) => {
-    const kind = token.startsWith('"') ? "string" : /^(import|from|export|function|return)$/.test(token) ? "keyword" : /^(Button|SaveButton)$/.test(token) ? "component" : token === "variant" ? "attribute" : /^[<>{}\/();=]$/.test(token) ? "punctuation" : "plain";
-    return <span className={`syntax-${kind}`} key={i}>{token}</span>;
-  })}</code></pre>;
-}
-export function CodeExample() {
-  const [code, setCode] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => { clearTimeout(timer.current); clearTimeout(copyTimer.current); }, []);
-  function save() {
-    clearTimeout(timer.current); setSaved(true);
-    timer.current = setTimeout(() => setSaved(false), 2400);
-  }
-  async function copy() {
-    try { await navigator.clipboard.writeText(example); setCopied(true); clearTimeout(copyTimer.current); copyTimer.current = setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
-  }
-  return <div className="code-example" data-reveal>
-    <div className="example-toolbar"><div className="example-tabs" aria-label="Example display"><button aria-pressed={!code} onClick={() => setCode(false)}><Icon name="layers" size={13} />Preview</button><button aria-pressed={code} onClick={() => setCode(true)}><Icon name="code" size={14} />Code</button></div><span className="mono">button.tsx</span></div>
-    <div className={`example-content ${code ? "show-code" : ""}`}>
-      {code ? <div className="code-enter" key="code"><HighlightedCode /></div> : <div className={`save-demo ${saved ? "is-saved" : ""}`} key="preview"><div className="save-stack"><span className="save-sheet sheet-one" /><span className="save-sheet sheet-two" /><span className="save-sheet sheet-main"><Icon name={saved ? "check" : "layers"} size={31} /></span></div><Button variant="primary" onClick={save}><Icon name={saved ? "check" : "plus"} size={16} />{saved ? "Added to collection" : "Save to collection"}</Button><span className="example-hint" aria-live="polite">{saved ? "There. A satisfying little detail." : "Try it. There’s a little more to a press."}</span></div>}
+// In your component
+<SkeuoButton variant="accent">Save changes</SkeuoButton>`,
+    guide: "/docs/mobile/button#installation",
+    guideLabel: "Expo setup guide",
+  },
+];
+
+const platforms = quickstarts.map(({ value, label, prerequisite, command, example, guide, guideLabel }) => ({
+  value,
+  label,
+  content: (
+    <div className="quickstart-content" key={value}>
+      <p className="quickstart-prerequisite">{prerequisite}</p>
+      <CodeBlock name={value === "native" ? "Install in Expo" : "Install on web"} code={command} />
+      <CodeBlock name="Button example" code={example} />
+      <Link href={guide} className="text-link">{guideLabel} <Icon name="diagonal" size={15} /></Link>
     </div>
-    <div className="example-bottom"><Link href="/docs/button" className="landing-doc-link">Button documentation</Link><button onClick={copy}><Icon name={copied ? "check" : "copy"} size={14} />{copied ? "Copied" : "Copy example"}</button></div>
-  </div>;
+  ),
+}));
+
+export function LandingGettingStarted() {
+  const [platform, setPlatform] = useState("web");
+
+  return (
+    <section id="getting-started" className="section-shell landing-quickstart" aria-labelledby="landing-quickstart-title">
+      <div className="quickstart-intro">
+        <h2 id="landing-quickstart-title">Getting started</h2>
+        <p>Add a tactile button to your project. The registry copies the source into your app so you can edit it there.</p>
+      </div>
+      <div className="quickstart-panel">
+        <SkeuoTabs items={platforms} value={platform} onValueChange={setPlatform} label="Installation platform" />
+      </div>
+    </section>
+  );
 }

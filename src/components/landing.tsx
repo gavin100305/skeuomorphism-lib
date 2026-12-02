@@ -7,7 +7,7 @@ import Hero from "./hero/Hero";
 import DeskNav from "./hero/DeskNav";
 import { ProjectPreview } from "./landing-showcase";
 import { TryComponents } from "./landing-try-components";
-import { CodeExample } from "./landing-code";
+import { LandingGettingStarted } from "./landing-code";
 import { Testimonials } from "./landing-testimonials";
 import { useScrollReveal } from "./landing-motion";
 
@@ -25,10 +25,7 @@ export default function Landing() {
     <main id="main">
       <Hero />
       <TryComponents />
-      <section id="getting-started" className="getting-started section-shell">
-        <div className="start-copy" data-reveal><span className="eyebrow">FROM PREVIEW TO PROJECT</span><h2>Your code.<br />Your finishing touch.</h2><p>Choose a component. Make it your own.<br />The details should be yours to change.</p><Link href="/docs#getting-started" className="text-link">Installation guide <Icon name="diagonal" size={16} /></Link><span className="availability">Install components through the shadcn CLI. Source and usage examples are ready in the docs.</span></div>
-        <CodeExample />
-      </section>
+      <LandingGettingStarted />
       <section id="blocks" className="blocks-section section-shell"><div className="section-intro" data-reveal><div><span className="eyebrow">PIECES THAT BELONG TOGETHER</span><h2>Beyond the button.</h2></div><p>Building towards complete sections.<br />The same attention, at a bigger scale.</p></div><div className="block-grid"><article className="block-card" data-reveal><ProjectPreview /><div className="block-caption"><h3><Link href="/docs/photo-carousel">Photo carousel <Icon name="diagonal" size={13} /></Link></h3><span>VIEW COMPONENT</span></div></article><article className="block-card" data-reveal><form className="contact-mini" onSubmit={e => { e.preventDefault(); setMessageSent(true); }}><span className="contact-mini-title">Start a conversation.</span><label htmlFor="block-message">Your message</label><textarea id="block-message" placeholder="I have something in mind…" rows={2} required onChange={() => setMessageSent(false)} /><button className="tactile primary" type="submit">{messageSent ? "Demo complete" : "Try the form"} <Icon name={messageSent ? "check" : "arrow"} size={16} /></button><span className="demo-notice" aria-live="polite">{messageSent ? "Nothing sent. Just a little interaction." : "Interactive preview · no email is sent"}</span></form><div className="block-caption"><h3><Link href="/docs/contact-form">Contact form <Icon name="diagonal" size={13} /></Link></h3><span>VIEW COMPONENT</span></div></article></div></section>
       <Testimonials />
       <section className="closing section-shell" data-reveal>
