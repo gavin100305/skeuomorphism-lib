@@ -545,6 +545,45 @@
       ]
     },
     {
+      "name": "skeuo-receipt-printer",
+      "type": "registry:ui",
+      "dependencies": ["gsap@3.15.1"],
+      "title": "Skeuomorphic Receipt Printer",
+      "description": "A tactile thermal printer that feeds custom React content onto a receipt you can tear off.",
+      "files": [
+        {
+          "path": "src/components/skeuomorphic/skeuo-receipt-printer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeuo-receipt-printer.tsx"
+        },
+        {
+          "path": "src/components/skeuomorphic/skeuo-receipt-samples.ts",
+          "type": "registry:ui",
+          "target": "@ui/skeuo-receipt-samples.ts"
+        },
+        {
+          "path": "src/components/skeuomorphic/skeuo-receipt-sound.ts",
+          "type": "registry:ui",
+          "target": "@ui/skeuo-receipt-sound.ts"
+        },
+        {
+          "path": "src/components/skeuomorphic/styles/skeuo-receipt-printer.css",
+          "type": "registry:file",
+          "target": "@ui/styles/skeuo-receipt-printer.css"
+        },
+        {
+          "path": "src/components/skeuomorphic/styles/skeuo-base.css",
+          "type": "registry:file",
+          "target": "@ui/styles/skeuo-base.css"
+        },
+        {
+          "path": "src/components/skeuomorphic/styles/skeuo-tokens.css",
+          "type": "registry:file",
+          "target": "@ui/styles/skeuo-tokens.css"
+        }
+      ]
+    },
+    {
       "name": "skeuo-progress-rings",
       "type": "registry:ui",
       "title": "Skeuomorphic Progress Rings",
