@@ -1,7 +1,10 @@
 import Landing from "@/components/landing";
 import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
 
-export const metadata = pageMetadata("/", "Tactile React and React Native components", siteDescription);
+export const metadata = {
+  ...pageMetadata("/", "Tactile React and React Native components", siteDescription),
+  verification: { google: "GSZWHl9hHUdTvrFxZEAA9RZzU0CgyjOAbVwzDblWvZQ" },
+};
 
 const website = {
   "@context": "https://schema.org",
