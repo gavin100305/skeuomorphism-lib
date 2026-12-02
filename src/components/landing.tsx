@@ -1,55 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Icon } from "./icons";
 import Hero from "./hero/Hero";
 import DeskNav from "./hero/DeskNav";
-import { SkeuoSlider as Slider } from "./skeuomorphic/skeuo-slider";
-import { SkeuoInput as Input } from "./skeuomorphic/skeuo-input";
-import { SkeuoTabs as Tabs } from "./skeuomorphic/skeuo-tabs";
-import { SkeuoButton as Button } from "./skeuomorphic/skeuo-button";
-import { ObjectShowcase, ComponentCarousel, ProjectPreview } from "./landing-showcase";
+import { ProjectPreview } from "./landing-showcase";
+import { TryComponents } from "./landing-try-components";
 import { CodeExample } from "./landing-code";
 import { Testimonials } from "./landing-testimonials";
 import { useScrollReveal } from "./landing-motion";
-import { SkeuoSwitch as TactileSwitch } from "./skeuomorphic/skeuo-switch";
 
 const repo = "https://github.com/gavin100305/skeuomorphism-lib";
 function Mark() {
   return <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>;
-}
-function Switch({ checked, onChange, label }: { checked: boolean; onChange: () => void; label: string }) {
-  return <TactileSwitch checked={checked} onCheckedChange={onChange} aria-label={label} />;
-}
-function SurfaceDemo() {
-  const [recessed, setRecessed] = useState(false);
-  return <button className={`surface-demo ${recessed ? "is-recessed" : ""}`} aria-pressed={recessed} onClick={() => setRecessed(!recessed)} aria-label="Toggle raised and recessed surface"><span className="surface-demo-face"><Icon name="layers" size={30} /></span><span>{recessed ? "Recessed" : "Raised"} <Icon name="arrow" size={13} /></span></button>;
-}
-function ButtonDemo() {
-  const [count, setCount] = useState(0);
-  return <div className="button-demo"><Button variant="primary" onClick={() => setCount(count + 1)}>{count ? `Pressed ${count} ${count === 1 ? "time" : "times"}` : "Go on, press it"}<Icon name="arrow" /></Button><Button square aria-label="Reset button counter" onClick={() => setCount(0)}><Icon name="reset" /></Button></div>;
-}
-function SwitchDemo() {
-  const [on, setOn] = useState(true);
-  const [quiet, setQuiet] = useState(false);
-  return <div className="switch-demo"><div><span><b>Focus mode</b><small>A little less distraction.</small></span><Switch checked={on} onChange={() => setOn(!on)} label="Focus mode" /></div><div><span><b>Notifications</b><small>Only when it matters.</small></span><Switch checked={quiet} onChange={() => setQuiet(!quiet)} label="Notifications demo" /></div></div>;
-}
-function TabsDemo() {
-  const [tab, setTab] = useState("design");
-  return <div className="tabs-demo"><Tabs value={tab} onValueChange={setTab} label="Preview discipline" items={[{ value: "design", label: "Design", content: "Start with how it feels." },{ value: "develop", label: "Develop", content: "Make the details work." },{ value: "ship", label: "Ship", content: "Put it out into the world." }]} /></div>;
-}
-function SliderDemo() {
-  const [depth, setDepth] = useState(65);
-  return <div className="slider-demo"><div className="slider-heading"><span>Surface depth</span><output>{String(depth).padStart(2, "0")}</output></div><Slider value={depth} onValueChange={setDepth} aria-label="Surface depth demo" /><div className="slider-scale"><span>FLAT</span><span>RAISED</span></div><div className="depth-sample" style={{ "--sample-depth": `${depth / 7}px` } as CSSProperties}><Icon name="layers" size={26} /></div></div>;
-}
-function InputDemo() {
-  const [saved, setSaved] = useState(false);
-  return <form className="input-demo" onSubmit={e => { e.preventDefault(); setSaved(true); }}><label htmlFor="demo-email">Email address</label><div className="input-well"><Icon name="mail" /><Input id="demo-email" type="email" placeholder="you@example.com" required onChange={() => setSaved(false)} /><button type="submit" className="tactile square" aria-label="Try email input"><Icon name={saved ? "check" : "arrow"} /></button></div><p aria-live="polite">{saved ? "Looks good. This is just a demo. Nothing was sent." : "Recessed, right down to the details."}</p></form>;
-}
-function ComponentCard({ title, number, slug, children, wide = false }: { title: string; number: string; slug: string; children: React.ReactNode; wide?: boolean }) {
-  return <article className={`component-card ${wide ? "wide" : ""}`}><div className="component-stage">{children}</div><div className="component-caption"><h3><Link href={`/docs/${slug}`} aria-label={`${title} documentation`}>{title}<Icon name="diagonal" size={13} /></Link></h3><span>{number}</span></div></article>;
 }
 export default function Landing() {
   const [messageSent, setMessageSent] = useState(false);
@@ -60,19 +24,7 @@ export default function Landing() {
     <DeskNav repo={repo} />
     <main id="main">
       <Hero />
-      <div className="section-shell desk-showcase"><ObjectShowcase /></div>
-      <section id="components" className="components-section section-shell">
-        <div className="section-intro" data-reveal><div><span className="eyebrow">THE BUILDING BLOCKS</span><h2>Small details.<br />A tangible difference.</h2></div><p>Familiar components, with a little more character.<br />Press, toggle, slide. Feel the difference yourself.</p></div>
-        <ComponentCarousel>
-          <ComponentCard slug="button" title="Buttons" number="01"><ButtonDemo /></ComponentCard>
-          <ComponentCard slug="switch" title="Switches" number="02"><SwitchDemo /></ComponentCard>
-          <ComponentCard slug="tabs" title="Tabs" number="03"><TabsDemo /></ComponentCard>
-          <ComponentCard slug="input" title="Inputs" number="04"><InputDemo /></ComponentCard>
-          <ComponentCard slug="slider" title="Sliders" number="05"><SliderDemo /></ComponentCard>
-          <ComponentCard slug="surface" title="Surfaces" number="06"><SurfaceDemo /></ComponentCard>
-        </ComponentCarousel>
-        <p className="collection-note">The first collection. More pieces are taking shape.</p>
-      </section>
+      <TryComponents />
       <section id="getting-started" className="getting-started section-shell">
         <div className="start-copy" data-reveal><span className="eyebrow">FROM PREVIEW TO PROJECT</span><h2>Your code.<br />Your finishing touch.</h2><p>Choose a component. Make it your own.<br />The details should be yours to change.</p><Link href="/docs#getting-started" className="text-link">Installation guide <Icon name="diagonal" size={16} /></Link><span className="availability">Install components through the shadcn CLI. Source and usage examples are ready in the docs.</span></div>
         <CodeExample />

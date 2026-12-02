@@ -1,0 +1,390 @@
+.try-components-section {
+  padding-top: clamp(40px, 7vw, 96px);
+}
+
+.try-components-intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.try-components-intro h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.try-components-gallery {
+  display: grid;
+  grid-template-columns: minmax(205px, 1fr) minmax(0, 2.6fr);
+  align-items: center;
+  column-gap: clamp(24px, 5vw, 72px);
+}
+
+.try-components-caption {
+  padding-block: 24px;
+}
+
+.try-components-caption h3 {
+  margin: 0;
+  font-size: clamp(2rem, 4.7vw, 4.25rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.try-components-caption p {
+  margin: 16px 0 24px;
+  color: var(--site-muted);
+  line-height: 1.5;
+}
+
+.try-components-slide {
+  --display-tint: #658e79;
+  min-width: 0;
+}
+
+.try-components-stage {
+  display: grid;
+  place-items: center;
+  min-height: 510px;
+  padding: clamp(12px, 3vw, 38px) 0;
+  background: radial-gradient(ellipse at 51% 54%, color-mix(in srgb, var(--display-tint) 27%, transparent), transparent 68%);
+}
+
+.try-components-record {
+  width: min(100%, 560px);
+  min-width: 0;
+}
+
+.try-components-rail {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.try-components-selector,
+.try-components-controls {
+  display: flex;
+}
+
+.try-components-selector {
+  align-self: stretch;
+  gap: clamp(4px, 2vw, 26px);
+}
+
+.try-components-selector button,
+.try-components-controls button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.try-components-selector button {
+  position: relative;
+  padding: 5px 8px;
+  color: var(--site-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.try-components-selector button:hover,
+.try-components-selector button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.try-components-selector button[aria-pressed="true"]::before {
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.try-components-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  border-radius: 50%;
+}
+
+.try-components-controls button:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+@media (max-width: 760px) {
+  .try-components-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .try-components-caption {
+    padding: 24px 0 0;
+  }
+
+  .try-components-caption p {
+    margin-block: 8px 10px;
+  }
+
+  .try-components-stage {
+    min-height: 490px;
+  }
+
+  .try-components-selector {
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .try-components-selector button {
+    padding-inline: 5px;
+    font-size: 0.75rem;
+  }
+
+  .try-components-controls {
+    flex: none;
+  }
+
+  .try-components-rail {
+    flex-wrap: wrap;
+  }
+}
+
+.try-components-bento-wrap {
+  width: min(100%, 740px);
+}
+
+.try-components-slide:not([data-demo="vinyl-player"]) .try-components-stage {
+  background: none;
+}
+
+.try-components-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-areas:
+    "buttons buttons dial"
+    "toggles slider dial";
+  grid-template-rows: minmax(165px, 1fr) minmax(145px, 1fr);
+  gap: 10px;
+}
+
+.try-components-tile {
+  --tile-tint: #8c9e8d;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--tile-tint) 18%, var(--bg)), var(--bg));
+  box-shadow: inset 0 1px color-mix(in srgb, white 24%, transparent),
+    0 4px 0 var(--line), 0 10px 18px -14px var(--shadow);
+}
+
+.try-components-tile h4 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.try-components-tile h4 a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.try-components-tile h4 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.try-components-tile-buttons { grid-area: buttons; }
+.try-components-tile-toggles { grid-area: toggles; --tile-tint: #a98d69; }
+.try-components-tile-slider { grid-area: slider; --tile-tint: #8198b0; }
+
+.try-components-tile-dial {
+  grid-area: dial;
+  --tile-tint: #9b9387;
+}
+
+.try-components-tile-dial > .sk-rotary {
+  align-self: center;
+  width: min(100%, 176px);
+  margin-block: auto;
+}
+
+.try-components-button-row,
+.try-components-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.try-components-button-row output,
+.try-components-slider-row output {
+  color: var(--site-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.try-components-slider-row {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .try-components-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "buttons dial" "toggles dial" "slider slider";
+    grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 530px) {
+  .try-components-bento {
+    grid-template-areas: "buttons buttons" "toggles slider" "dial dial";
+  }
+
+  .try-components-slide:not([data-demo="vinyl-player"]) .try-components-stage {
+    padding-block: 18px;
+  }
+
+  .try-components-toggle-row {
+    gap: 8px;
+  }
+
+  .try-components-tile-dial > .sk-rotary {
+    width: min(100%, 160px);
+  }
+}
+
+.try-components-form-bento {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-areas: "input input radio" "note tabs radio";
+  grid-template-rows: minmax(145px, auto) minmax(170px, auto);
+}
+
+.try-components-tile-input { grid-area: input; }
+.try-components-tile-note { grid-area: note; --tile-tint: #ab9074; }
+.try-components-tile-radio { grid-area: radio; --tile-tint: #899e93; }
+.try-components-tile-tabs { grid-area: tabs; --tile-tint: #899ab2; }
+
+.try-components-tile-radio > .sk-radio-group {
+  margin-block: auto;
+}
+
+.try-components-field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.try-components-field .sk-input {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 940px) {
+  .try-components-form-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "input radio" "note radio" "tabs tabs";
+    grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 530px) {
+  .try-components-form-bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "input" "note" "radio" "tabs";
+  }
+}
+
+.try-components-focus-bento,
+.try-components-print-bento {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+}
+
+.try-components-focus-bento {
+  grid-template-areas: "timer tasks" "timer add";
+}
+
+.try-components-print-bento {
+  grid-template-areas: "print-title printer" "print-note printer";
+}
+
+.try-components-tile-timer { grid-area: timer; --tile-tint: #839ab5; }
+.try-components-tile-tasks { grid-area: tasks; --tile-tint: #8ca78d; }
+.try-components-tile-add-task { grid-area: add; --tile-tint: #ab9074; }
+.try-components-tile-print-title { grid-area: print-title; --tile-tint: #839ab5; }
+.try-components-tile-print-note { grid-area: print-note; --tile-tint: #8ca78d; }
+.try-components-tile-printer { grid-area: printer; --tile-tint: #b39b85; }
+
+.try-components-tile-timer > .sk-focus-object,
+.try-components-tile-printer > .sk-receipt-printer {
+  align-self: center;
+  width: min(100%, 300px);
+  margin: auto;
+}
+
+.try-components-tile-tasks h4 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.try-components-task-list {
+  display: grid;
+  gap: 10px;
+  max-height: 225px;
+  overflow: auto;
+  padding: 5px;
+}
+
+.try-components-add-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.try-components-add-row .sk-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.try-components-tile-printer strong,
+.try-components-printed-note {
+  overflow-wrap: anywhere;
+}
+
+.try-components-printed-note {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 530px) {
+  .try-components-focus-bento,
+  .try-components-print-bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .try-components-focus-bento {
+    grid-template-areas: "timer" "tasks" "add";
+  }
+
+  .try-components-print-bento {
+    grid-template-areas: "print-title" "print-note" "printer";
+  }
+}
