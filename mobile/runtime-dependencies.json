@@ -15,6 +15,7 @@
     "expo-haptics"
   ],
   "switch": [
+    "expo-linear-gradient",
     "expo-haptics"
   ],
   "checkbox": [

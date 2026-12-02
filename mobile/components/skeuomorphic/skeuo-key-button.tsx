@@ -1,4 +1,4 @@
-import { Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { SkeuoButton } from "./skeuo-button";
 import { useSkeuo } from "./theme";
 export function SkeuoKeyButton({
@@ -19,10 +19,16 @@ export function SkeuoKeyButton({
       disabled={disabled}
       accessibilityLabel={label}
     >
-      <View style={{ gap: 12, minWidth: 44, alignItems: "center", padding: 8 }}>
-        <Text style={{ color: c.ink, fontSize: 32 }}>{symbol}</Text>
-        <Text style={{ color: c.muted, fontSize: 11 }}>{label}</Text>
+      <View style={styles.key}>
+        <Text style={[styles.symbol, { color: c.ink }]}>{symbol}</Text>
+        <Text style={[styles.label, { color: c.muted }]}>{label}</Text>
       </View>
     </SkeuoButton>
   );
 }
+
+const styles = StyleSheet.create({
+  key: { minWidth: 52, alignItems: "center", gap: 5 },
+  symbol: { fontSize: 26, lineHeight: 31, includeFontPadding: false },
+  label: { fontSize: 11, lineHeight: 15, includeFontPadding: false },
+});

@@ -21,7 +21,7 @@ export function SkeuoButton({
   return (
     <Button
       variant="ghost"
-      className="p-0 h-auto"
+      className="p-0 h-auto sm:h-auto"
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
       onFocus={() => setFocused(true)}
@@ -51,7 +51,7 @@ export function SkeuoButton({
             ? [colors.accent, colors.accent]
             : [colors.raised, colors.surface]
         }
-        style={[styles.face, { alignSelf: "stretch", flex: 1 }]}
+        style={[styles.face, { alignSelf: "stretch", flexGrow: 1 }]}
       >
         {typeof children === "string" ? (
           <Text
