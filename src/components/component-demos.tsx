@@ -25,6 +25,8 @@ import { SkeuoVinylPlayer, type VinylTrack } from "./skeuomorphic/skeuo-vinyl-pl
 import { SkeuoTestimonialCarousel as TestimonialCarousel } from "./skeuomorphic/skeuo-testimonial-carousel";
 import { Icon } from "./icons";
 import { SkeuoRotaryKnob } from "./skeuomorphic/skeuo-rotary-knob";
+import { useInterfaceSoundEnabled } from "./button-sound-effects";
+import { SkeuoReceiptPrinter } from "./skeuomorphic/skeuo-receipt-printer";
 import { SkeuoStepper } from "./skeuomorphic/skeuo-stepper";
 import { SkeuoProgressRings } from "./skeuomorphic/skeuo-progress-rings";
 
@@ -75,6 +77,20 @@ function RadioGroupDemo() {
   );
 }
 
+function ReceiptPrinterDemo() {
+  const sound = useInterfaceSoundEnabled();
+  return (
+    <SkeuoReceiptPrinter label="Corner Store receipt printer" sound={sound}>
+      <p className="receipt-demo-title">Corner Store</p>
+      <dl className="receipt-demo-lines">
+        <div><dt>Coffee</dt><dd>$4.00</dd></div>
+        <div><dt>Toast</dt><dd>$6.00</dd></div>
+        <div className="receipt-demo-total"><dt>Total</dt><dd>$10.00</dd></div>
+      </dl>
+    </SkeuoReceiptPrinter>
+  );
+}
+
 export function ComponentDemo({ slug }: { slug: string }) {
   const [colorMode, setColorMode] = useState<"same" | "alternating">("same");
   const [orientation, setOrientation] = useState<"vertical" | "horizontal">("vertical");
@@ -89,6 +105,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
   const [experience, setExperience] = useState("studio");
   if (slug === "vinyl-player") return <SkeuoVinylPlayer tracks={vinylTracks} />;
   if (slug === "rotary-knob") return <SkeuoRotaryKnob label="Volume" value={volume} onValueChange={setVolume} formatValue={(amount) => `${amount}%`} />;
+  if (slug === "receipt-printer") return <ReceiptPrinterDemo />;
   if (slug === "stepper") return <SkeuoStepper label="Quantity" value={quantity} onValueChange={setQuantity} />;
   if (slug === "progress-rings") return <SkeuoProgressRings items={[
     { id: "focus", label: "Focus time", value: 45, max: 60, unit: "min" },

@@ -1,5 +1,9 @@
 export type ComponentGuide = { example: string; notes: string };
 export const componentGuides: Record<string, ComponentGuide> = {
+  "receipt-printer": {
+    example: "import { SkeuoReceiptPrinter } from \"@/components/ui/skeuo-receipt-printer\";\n\nexport function Example() {\n  return (\n    <SkeuoReceiptPrinter label=\"Corner Store receipt printer\" autoPrint>\n      <p><strong>Corner Store</strong></p>\n      <hr />\n      <dl>\n        <dt>Coffee</dt><dd>$4.00</dd>\n        <dt>Toast</dt><dd>$6.00</dd>\n        <dt>Total</dt><dd>$10.00</dd>\n      </dl>\n    </SkeuoReceiptPrinter>\n  );\n}",
+    notes: "Pass receipt markup as children. Set autoPrint to print on mount, or change it from false to true to trigger another print from code. If a receipt is still attached, the printer waits until it is torn off. Pull the paper down or sideways to tear it across the cutter. Keep holding to move the loose receipt, then let go to drop it out of view. You can also use Tear off with the keyboard. Omit autoPrint for a manual-only printer. Set sound to enable feed, rustle, and tear sounds. Browsers may block sound on automatic prints until the user interacts with the page.",
+  },
   "button": {
     "example": "\"use client\";\n\nimport { SkeuoButton } from \"@/components/ui/skeuo-button\";\n\nexport function Example() {\n  return (\n    <SkeuoButton variant=\"primary\" onClick={() => console.log(\"Saved\")}>\n      Save changes\n    </SkeuoButton>\n  );\n}",
     "notes": "Use variant=\"primary\" for the accent treatment; size and square control dimensions. Native button props are forwarded. Use type=\"submit\" inside a form when appropriate."

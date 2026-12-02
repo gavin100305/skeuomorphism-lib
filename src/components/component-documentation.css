@@ -27,3 +27,26 @@ html[data-theme="dark"] .sk-project-image .stock-dark {display:none;}
 .component-documentation .doc-component-heading { scroll-margin-top: 110px; }
 .doc-section > p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .doc-section > p code { font-size: .9em; overflow-wrap: anywhere; }
+
+.doc-live-preview.preview-receipt-printer {
+  align-items: flex-start;
+  min-height: 475px;
+}
+
+.receipt-demo-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.receipt-demo-lines { margin: 12px 0 0; border-top: 1px dashed #828072; padding-top: 8px; }
+.receipt-demo-lines > div { display: flex; justify-content: space-between; gap: 12px; padding-block: 2px; }
+.receipt-demo-lines dd { margin: 0; }
+.receipt-demo-lines .receipt-demo-total {
+  margin-top: 7px;
+  border-top: 1px dashed #828072;
+  padding-top: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
