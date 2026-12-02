@@ -62,11 +62,15 @@ function NativeTile({ item }: { item: (typeof catalog)[number] }) {
       </div>
       <div className="native-tile-copy">
         <div className="native-tile-title">
-          <h3>{item.name}</h3>
+          {item.group === "Templates" ? <h2>{item.name}</h2> : <h3>{item.name}</h3>}
           {item.group !== "Templates" && <span aria-hidden="true">↗</span>}
         </div>
         <p>{item.description}</p>
-        {item.group === "Templates" && <span className="native-feature-link">Open live preview ↗</span>}
+        {item.group === "Templates" && (
+          <span className="native-feature-link">
+            Open live preview <span aria-hidden="true">↗</span>
+          </span>
+        )}
       </div>
     </Link>
   );
@@ -87,27 +91,30 @@ export function NativeCatalog({
       `${x.name} ${x.description}`.toLowerCase().includes(query.toLowerCase()),
   );
   return (
-    <main id="docs-workspace" className="native-catalog">
+    <main
+      id="docs-workspace"
+      className={category === "Templates" ? "native-catalog native-template-catalog" : "native-catalog"}
+    >
       <header className="native-catalog-heading">
         <h1>Mobile {category?.toLowerCase() ?? "components"}</h1>
-        <p>
-          {category === "Templates"
-            ? "A working expense tracker for Expo."
-            : category === "Blocks"
-              ? "Ready-to-use layouts for balance, activity, and transactions."
-              : "Tactile controls for Expo and React Native Reusables."}
-        </p>
-        <nav aria-label="Mobile collection" className="native-catalog-links">
-          <Link href="/docs/mobile" aria-current={!category ? "page" : undefined}>
-            Components
-          </Link>
-          <Link href="/docs/mobile/blocks" aria-current={category === "Blocks" ? "page" : undefined}>
-            Blocks
-          </Link>
-          <Link href="/templates/mobile" aria-current={category === "Templates" ? "page" : undefined}>
-            Templates
-          </Link>
-        </nav>
+        {category !== "Templates" && (
+          <>
+            <p>
+              {category === "Blocks"
+                ? "Ready-to-use layouts for balance, activity, and transactions."
+                : "Tactile controls for Expo and React Native Reusables."}
+            </p>
+            <nav aria-label="Mobile collection" className="native-catalog-links">
+              <Link href="/docs/mobile" aria-current={!category ? "page" : undefined}>
+                Components
+              </Link>
+              <Link href="/docs/mobile/blocks" aria-current={category === "Blocks" ? "page" : undefined}>
+                Blocks
+              </Link>
+              <Link href="/templates/mobile">Templates</Link>
+            </nav>
+          </>
+        )}
       </header>
       {!category && (
         <div className="native-catalog-toolbar">
