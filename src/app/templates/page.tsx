@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { templates, templatePath, type TemplateEntry } from "@/data/templates";
 import { InstallCommand } from "@/components/templates/install-command";
@@ -6,11 +6,11 @@ import DocsShell from "@/components/docs-shell";
 import { TemplateDownload } from "@/components/templates/template-download";
 import { TemplateThumbnail } from "@/components/templates/template-thumbnail";
 import "./refined-gallery.css";
-export const metadata: Metadata = {
-  title: "Templates — Skeuomorphism UI",
-  description:
-    "Two considered landing pages and two tactile dashboards. Preview, customize, and install.",
-};
+export const metadata = pageMetadata(
+  "/templates",
+  "React website templates",
+  "Explore landing page and dashboard templates built with tactile React components.",
+);
 function TemplateTile({ item }: { item: TemplateEntry }) {
   return (
     <article className={`template-tile template-tile-${item.slug}`}>

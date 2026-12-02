@@ -46,7 +46,7 @@ function SliderDemo() {
 }
 function InputDemo() {
   const [saved, setSaved] = useState(false);
-  return <form className="input-demo" onSubmit={e => { e.preventDefault(); setSaved(true); }}><label htmlFor="demo-email">Email address</label><div className="input-well"><Icon name="mail" /><Input id="demo-email" type="email" placeholder="you@example.com" required onChange={() => setSaved(false)} /><button type="submit" className="tactile square" aria-label="Try email input"><Icon name={saved ? "check" : "arrow"} /></button></div><p aria-live="polite">{saved ? "Looks good. This is just a demo—nothing was sent." : "Recessed, right down to the details."}</p></form>;
+  return <form className="input-demo" onSubmit={e => { e.preventDefault(); setSaved(true); }}><label htmlFor="demo-email">Email address</label><div className="input-well"><Icon name="mail" /><Input id="demo-email" type="email" placeholder="you@example.com" required onChange={() => setSaved(false)} /><button type="submit" className="tactile square" aria-label="Try email input"><Icon name={saved ? "check" : "arrow"} /></button></div><p aria-live="polite">{saved ? "Looks good. This is just a demo. Nothing was sent." : "Recessed, right down to the details."}</p></form>;
 }
 function ComponentCard({ title, number, slug, children, wide = false }: { title: string; number: string; slug: string; children: React.ReactNode; wide?: boolean }) {
   return <article className={`component-card ${wide ? "wide" : ""}`}><div className="component-stage">{children}</div><div className="component-caption"><h3><Link href={`/docs/${slug}`} aria-label={`${title} documentation`}>{title}<Icon name="diagonal" size={13} /></Link></h3><span>{number}</span></div></article>;

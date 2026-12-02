@@ -4,7 +4,7 @@
 import * as React from "react";
 
 /**
- * Pushpin Tear Footer — a site footer made as a torn poster. An electric-blue
+ * Pushpin Tear Footer, a site footer made as a torn poster. An electric-blue
  * sheet carries the footer's chrome: back to top, socials, the KS monogram,
  * copy-email, a newsletter field, an availability line, a live local clock
  * and two link columns. Its bottom has been ripped away from a glossy
@@ -43,7 +43,7 @@ export const FLAPS = 6;
 const clamp01 = (v: number) =>
   Number.isFinite(v) ? (v < 0 ? 0 : v > 1 ? 1 : v) : 0;
 
-/** mulberry32 — small, seedable, the same tear for the same seed everywhere. */
+/** mulberry32: small, seedable, the same tear for the same seed everywhere. */
 export function rng(seed: number) {
   let a = (Number.isFinite(seed) ? Math.floor(seed) : 0) >>> 0;
   return () => {

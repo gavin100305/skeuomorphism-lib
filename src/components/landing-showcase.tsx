@@ -94,5 +94,5 @@ export function ProjectPreview() {
     update(); window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(frame); };
   }, []);
-  return <Link href="/docs/photo-carousel" className="project-mini" aria-label="Photo carousel documentation"><div className="project-art" ref={art}><div className="stack-paper paper-back" /><div className="stack-paper paper-middle" /><div className="stack-paper paper-front"><span>FORM &<br />FUNCTION.</span><i>001 — A STUDY IN DEPTH</i></div></div><div className="project-mini-caption"><span>Something worth showing.</span><Icon name="diagonal" /></div></Link>;
+  return <Link href="/docs/photo-carousel" className="project-mini" aria-label="Photo carousel documentation"><div className="project-art" ref={art}><div className="stack-paper paper-back" /><div className="stack-paper paper-middle" /><div className="stack-paper paper-front"><span>FORM &<br />FUNCTION.</span><i>001 / A STUDY IN DEPTH</i></div></div><div className="project-mini-caption"><span>Something worth showing.</span><Icon name="diagonal" /></div></Link>;
 }

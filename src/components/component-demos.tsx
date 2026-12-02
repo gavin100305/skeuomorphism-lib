@@ -34,9 +34,9 @@ const contributionDays: ContributionDay[] = Array.from({ length: 730 }, (_, inde
   return { date: new Date(Date.UTC(2024,9,21 + index)).toISOString().slice(0,10), count, level: (count === 0 ? 0 : count < 4 ? 1 : count < 7 ? 2 : count < 11 ? 3 : 4) as ContributionDay["level"] };
 });
 const experiences = [
-  { id: "studio", label: "Studio", role: "Frontend Developer", period: "2025 — Present", description: "Building thoughtful interfaces, reusable components, and the small interactions that connect them.", technologies: ["React","TypeScript","CSS"] },
-  { id: "product", label: "Product", role: "Product Designer", period: "2024 — 2025", description: "Taking early ideas through prototypes and into working products, with a focus on clarity and accessibility.", technologies: ["Figma","Prototyping","Design systems"] },
-  { id: "independent", label: "Independent", role: "Independent Maker", period: "2023 — 2024", description: "A selection of experiments, small projects, and things made out of curiosity.", technologies: ["Next.js","Web APIs","SVG"] },
+  { id: "studio", label: "Studio", role: "Frontend Developer", period: "2025 to Present", description: "Building thoughtful interfaces, reusable components, and the small interactions that connect them.", technologies: ["React","TypeScript","CSS"] },
+  { id: "product", label: "Product", role: "Product Designer", period: "2024 to 2025", description: "Taking early ideas through prototypes and into working products, with a focus on clarity and accessibility.", technologies: ["Figma","Prototyping","Design systems"] },
+  { id: "independent", label: "Independent", role: "Independent Maker", period: "2023 to 2024", description: "A selection of experiments, small projects, and things made out of curiosity.", technologies: ["Next.js","Web APIs","SVG"] },
 ];
 
 const radioSamples = [

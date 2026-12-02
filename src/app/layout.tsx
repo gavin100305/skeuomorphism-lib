@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteDescription, siteName, siteUrl } from "@/lib/seo";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -15,8 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Skeuomorphism — Interfaces you can almost feel",
-  description: "Tactile React components. Thoughtful depth, physical details, and interfaces with a little more feeling.",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: `%s | ${siteName}` },
+  description: siteDescription,
+  applicationName: siteName,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

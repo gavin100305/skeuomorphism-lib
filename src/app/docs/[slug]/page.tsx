@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { RouteSkeleton } from "@/components/route-skeleton";
 import { notFound } from "next/navigation";
@@ -10,7 +11,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const component = findComponent(slug);
-  return { title: component ? `${component.name} — Skeuomorphism` : "Component not found" };
+  if (!component) return { title: "Component not found", robots: { index: false } };
+
+  return pageMetadata(`/docs/${slug}`, component.name, component.description);
 }
 async function ComponentContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

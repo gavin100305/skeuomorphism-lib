@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CodeBlock } from "@/components/code-block";
 import "@/components/component-documentation.css";
 import "./skills.css";
 
-export const metadata: Metadata = {
-  title: "Skills — Skeuomorphism",
-  description: "Install and use the Skeuomorphism UI skill with Codex.",
-};
+export const metadata = pageMetadata(
+  "/docs/skills",
+  "Codex skill",
+  "Install and use the Skeuomorphism UI skill with Codex.",
+);
 
 export default function SkillsPage() {
   return <main id="docs-workspace" className="docs-workspace component-documentation skills-page">
