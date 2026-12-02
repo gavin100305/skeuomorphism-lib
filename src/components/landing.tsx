@@ -80,7 +80,7 @@ export default function Landing() {
         <div className="hero-woven-disc" aria-hidden="true" />
         <div className="hero-note">Tactile components for the web</div>
         <h1>Interfaces you can<br />almost <span>feel.</span></h1>
-        <p className="hero-description">A little depth goes a long way. Tactile components for the web,<br className="desktop-break" /> crafted with the details that make an interface feel real.</p>
+        <p className="hero-description">An open-source skeuomorphic UI library for React and React Native.</p>
         <div className="hero-actions"><Link className="tactile primary" href="/docs#components">Explore components <Icon name="arrow" /></Link><Link className="text-link" href="/docs#getting-started">Get started <Icon name="diagonal" size={15} /></Link></div>
         <div className="hero-footnote"><span>React</span><span>TypeScript</span><span>Tailwind CSS</span></div>
         <ObjectShowcase />
@@ -123,6 +123,7 @@ export default function Landing() {
         <nav className="footer-links" aria-label="Footer navigation">
           <Link href="/docs#components">Components</Link>
           <Link href="/docs#blocks">Blocks</Link>
+          <Link href="/docs/skeuomorphism">Skeuomorphism guide</Link>
           <a href={repo} target="_blank" rel="noreferrer">GitHub <Icon name="diagonal" size={13} /></a>
           <a className="tactile footer-top-link" href="#top">Back to top <Icon name="up" size={13} /></a>
         </nav>

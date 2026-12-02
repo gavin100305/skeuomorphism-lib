@@ -1,0 +1,15 @@
+.skeuomorphism-guide :is(.doc-component-heading, .doc-section) > p {
+  max-width: 66ch;
+}
+
+.skeuomorphism-guide .doc-section > p > strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.skeuomorphism-guide .guide-install {
+  margin-top: 16px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

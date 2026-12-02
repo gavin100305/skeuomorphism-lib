@@ -36,6 +36,7 @@ const groups = groupNames.map((title) => ({
     title === "Getting started"
       ? [
           { name: "Introduction", slug: "" },
+          { name: "Skeuomorphism guide", slug: "skeuomorphism" },
           { name: "Skills", slug: "skills" },
           { name: "Templates", slug: "templates" },
         ]
@@ -175,6 +176,13 @@ const nativeComponentSections = [
   { id: "installation", label: "Installation" },
   { id: "usage", label: "Usage" },
   { id: "compatibility", label: "Compatibility" },
+];
+const guideSections = [
+  { id: "overview", label: "Overview" },
+  { id: "raised-buttons", label: "Raised buttons" },
+  { id: "rotary-knob", label: "Rotary knob" },
+  { id: "section-dock", label: "Section dock" },
+  { id: "when-to-use-it", label: "When to use it" },
 ];
 const skillsSections = [
   { id: "overview", label: "Overview" },
@@ -347,7 +355,9 @@ export default function DocsShell({
   const wideLayout = wide || (mobile && !nativeComponent);
   const sections = nativeComponent
     ? nativeComponentSections
-    : slug === "skills" ? skillsSections : slug ? componentSections : introSections;
+    : slug === "skills" ? skillsSections
+    : slug === "skeuomorphism" ? guideSections
+    : slug ? componentSections : introSections;
   return (
     <>
       <a className="skip-link" href="#docs-workspace">

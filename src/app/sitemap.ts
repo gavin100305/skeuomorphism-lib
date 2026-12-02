@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/docs",
     "/docs/skills",
+    "/docs/skeuomorphism",
     "/docs/mobile",
     "/docs/mobile/blocks",
     "/templates",
