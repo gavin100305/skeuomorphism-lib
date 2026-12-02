@@ -281,7 +281,7 @@ export default function App() {
             <h2>Usage</h2>
             <CodeBlock
               name="example.tsx"
-              code={slug === "pocket" ? pocketUsage : `${stateful ? 'import { useState } from "react";\n' : ""}${slug === "icon-button" ? 'import { Text } from "react-native";\n' : ""}import { ${item.export} } from "@/components/ui/skeuo-native/${file}";\n${stateful ? "\n// Inside your component:\n" + states + "\n" : ""}\n${item.example}`}
+              code={slug === "pocket" ? pocketUsage : `${stateful ? 'import { useState } from "react";\n' : ""}${["icon-button", "receipt-printer"].includes(slug) ? 'import { Text } from "react-native";\n' : ""}import { ${item.export} } from "@/components/ui/skeuo-native/${file}";\n${stateful ? "\n// Inside your component:\n" + states + "\n" : ""}\n${item.example}`}
             />
             {slug !== "pocket" && <p className="doc-small-note">
               Wrap your app in <code>SkeuoProvider</code> from{" "}

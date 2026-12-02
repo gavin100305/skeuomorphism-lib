@@ -49,6 +49,8 @@ try {
     .click();
   await page.waitForURL("**/docs/mobile");
   for (const width of [390, 1366]) {
+    // Resizing a document mid-transition aborts Chromium's view transition.
+    await page.goto("about:blank");
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}/`);
     assert.equal(await page.getByRole("group", { name: "Library platform" }).count(), 0);
@@ -106,6 +108,65 @@ try {
   await f.getByRole("button", { name: "Pause", exact: true }).click();
   await f.getByRole("button", { name: "Reset focus timer", exact: true }).click();
   await f.getByText("39:00", { exact: true }).waitFor();
+
+  f = await preview("receipt-printer");
+  const printReceipt = f.getByRole("button", { name: "Print", exact: true });
+  const tearReceipt = f.getByRole("button", { name: "Tear off", exact: true });
+  const tearReceiptElement = f.getByTestId("skeuo-receipt-tear");
+  await printReceipt.click();
+  await tearReceipt.waitFor();
+  assert(await printReceipt.isDisabled());
+  await f.getByText("$10.00", { exact: true }).waitFor();
+  const amount = await f.getByText("$10.00", { exact: true }).boundingBox();
+  assert(amount);
+  const pullX = amount.x + amount.width / 2;
+  const pullY = amount.y + amount.height / 2;
+  await page.mouse.move(pullX, pullY);
+  await page.mouse.down();
+  await page.mouse.move(pullX + 46, pullY, { steps: 8 });
+  await page.mouse.up();
+  assert(await printReceipt.isDisabled());
+  await page.mouse.move(pullX, pullY);
+  await page.mouse.down();
+  await page.mouse.move(pullX + 53, pullY, { steps: 8 });
+  await f.getByText("Receipt detached", { exact: true }).waitFor({ state: "attached" });
+  assert(await tearReceipt.isVisible());
+  await page.mouse.up();
+  await tearReceiptElement.waitFor({ state: "detached" });
+  await printReceipt.press("Enter");
+  await tearReceipt.waitFor();
+  await tearReceipt.press("Enter");
+  await tearReceiptElement.waitFor({ state: "detached" });
+  await printReceipt.and(f.locator(":focus")).waitFor();
+
+  const touch = await browser.newPage({
+    viewport: { width: 390, height: 860 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: "reduce",
+  });
+  try {
+    await touch.goto(`${base}/docs/mobile/receipt-printer`);
+    const frame = touch.frameLocator("main#docs-workspace:visible #preview iframe");
+    await frame.getByRole("button", { name: "Print", exact: true }).tap();
+    const total = frame.getByText("$10.00", { exact: true });
+    await frame.getByRole("button", { name: "Tear off", exact: true }).waitFor();
+    await total.evaluate((element) => element.scrollIntoView({ block: "center" }));
+    const box = await total.boundingBox();
+    assert(box);
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    const cdp = await touch.context().newCDPSession(touch);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let distance = 10; distance <= 90; distance += 10) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y + distance }] });
+    }
+    await frame.getByText("Receipt detached", { exact: true }).waitFor({ state: "attached" });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await frame.getByTestId("skeuo-receipt-tear").waitFor({ state: "detached" });
+  } finally {
+    await touch.close();
+  }
 
   f = await preview("pocket");
   await f.getByRole("button", { name: "View all", exact: true }).click();
@@ -193,6 +254,7 @@ try {
   await f.getByText("The longer way home", { exact: true }).waitFor();
   assert.equal(await f.getByRole("button", { name: "Close photo details" }).count(), 0);
   for (const width of [320, 390, 768, 1280]) {
+    await page.goto("about:blank");
     await page.setViewportSize({ width, height: 900 });
     for (const route of [
       "/",
@@ -222,7 +284,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: 26 live previews; platform switch; four bars; fader keyboard controls; timer rim and reset; expense add/balance; theme bridge; persistent focus/habits; activity period; carousel bounds, details, and swipe; native/web routes at 320/390/768/1280px.",
+    `PASS: ${catalog.length} live previews; platform switch; four bars; fader keyboard controls; timer rim and reset; receipt printing and tearing; expense add/balance; theme bridge; persistent focus/habits; activity period; carousel bounds, details, and swipe; native/web routes at 320/390/768/1280px.`,
   );
 } catch (error) {
   console.error("Browser errors:", errors);

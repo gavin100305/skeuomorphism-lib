@@ -2,6 +2,7 @@ import React,{useState} from 'react';
 import {Platform,StyleSheet,Text,View} from 'react-native';
 import {SkeuoButton,SkeuoIconButton,SkeuoInput,SkeuoSwitch,SkeuoCheckbox,SkeuoRadioGroup,SkeuoSlider,SkeuoRotaryKnob,SkeuoStepper,SkeuoTabs,SkeuoCard,SkeuoBadge,SkeuoDialog,SkeuoBottomSheet,SkeuoKeyButton,SkeuoPhotoCarousel,SkeuoProgressRings,SkeuoTimer,useSkeuo} from '../components/skeuomorphic';
 import { SkeuoVinylPlayer, type VinylTrack } from '../components/skeuomorphic/skeuo-vinyl-player';
+import { SkeuoReceiptPrinter } from "../components/skeuomorphic/skeuo-receipt-printer";
 import {SkeuoBottomBar} from '../components/skeuomorphic/skeuo-bottom-bar';
 import {SummaryCard} from '../components/skeuomorphic/blocks/summary-card';
 import {TransactionList} from '../components/skeuomorphic/blocks/transaction-list';
@@ -16,7 +17,7 @@ const vinylTracks: VinylTrack[] = [
 ];
 /* eslint-enable @typescript-eslint/no-require-imports */
 
-export function NativeDemo({slug}:{slug:string}){const {colors:c}=useSkeuo();const [enabled,setEnabled]=useState(true);const [value,setValue]=useState('week');const [volume,setVolume]=useState(65);const [tab,setTab]=useState('home');const [open,setOpen]=useState(false);const [count,setCount]=useState(0);const [knob,setKnob]=useState(68);const [quantity,setQuantity]=useState(3);const options=[{value:'week',label:'Week'},{value:'month',label:'Month'}];const items=[{value:'home',label:'Home'},{value:'transactions',label:'Payments'},{value:'analysis',label:'Analysis'},{value:'profile',label:'Profile'}];let content:React.ReactNode;
+export function NativeDemo({slug, sound}:{slug:string; sound:boolean}){const {colors:c}=useSkeuo();const [enabled,setEnabled]=useState(true);const [value,setValue]=useState('week');const [volume,setVolume]=useState(65);const [tab,setTab]=useState('home');const [open,setOpen]=useState(false);const [count,setCount]=useState(0);const [knob,setKnob]=useState(68);const [quantity,setQuantity]=useState(3);const options=[{value:'week',label:'Week'},{value:'month',label:'Month'}];const items=[{value:'home',label:'Home'},{value:'transactions',label:'Payments'},{value:'analysis',label:'Analysis'},{value:'profile',label:'Profile'}];let content:React.ReactNode;
 if (slug.startsWith('bottom-bar-')) {
   content = (
     <View style={styles.bottomBarDemo}>
@@ -62,6 +63,9 @@ case 'vinyl-player': {
     : vinylTracks} />;
   break;
 }
+case 'receipt-printer':
+  content = <ReceiptPrinterDemo sound={sound} />;
+  break;
 case 'photo-carousel': {
   const hostedPreview = Platform.OS === 'web' && window.location.pathname.startsWith('/native-preview/');
   content = <SkeuoPhotoCarousel items={[
@@ -85,6 +89,22 @@ default:content=<Text style={{color:c.muted}}>Choose a component.</Text>;
     <View style={[styles.demo, slug === 'button' && styles.buttonStack, centered && styles.centered]}>
       {content}
     </View>
+  );
+}
+
+function ReceiptPrinterDemo({ sound }: { sound: boolean }) {
+  return (
+    <SkeuoReceiptPrinter label="Corner Store receipt printer" sound={sound}>
+      <Text style={[styles.receiptText, styles.receiptTitle]}>Corner Store</Text>
+      <View style={styles.receiptLines}>
+        {[["Coffee", "$4.00"], ["Toast", "$6.00"], ["Total", "$10.00"]].map(([item, amount]) => (
+          <View key={item} style={[styles.receiptRow, item === "Total" && styles.receiptTotal]}>
+            <Text style={styles.receiptText}>{item}</Text>
+            <Text style={styles.receiptText}>{amount}</Text>
+          </View>
+        ))}
+      </View>
+    </SkeuoReceiptPrinter>
   );
 }
 
@@ -128,6 +148,11 @@ function RadioGroupDemo() {
 
 const styles = StyleSheet.create({
   demo: { gap: 20 },
+  receiptText: { color: "#2b2a25", fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace", fontSize: 12, lineHeight: 19, fontVariant: ["tabular-nums"] },
+  receiptTitle: { textAlign: "center", textTransform: "uppercase", letterSpacing: 1.4, fontWeight: "700" },
+  receiptLines: { marginTop: 12, paddingTop: 8, borderTopWidth: 1, borderStyle: "dashed", borderColor: "#828072" },
+  receiptRow: { flexDirection: "row", justifyContent: "space-between", gap: 12, paddingVertical: 2 },
+  receiptTotal: { marginTop: 5, paddingTop: 8, borderTopWidth: 1, borderStyle: "dashed", borderColor: "#828072" },
   buttonStack: { alignSelf: 'center', width: '100%', maxWidth: 194 },
   centered: { alignItems: 'center' },
   choiceStack: { maxWidth: '100%' },

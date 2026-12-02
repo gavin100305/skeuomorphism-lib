@@ -22,6 +22,7 @@ export default function App() {
   const [slug, setSlug] = useState(initial?.get("item") ?? "pocket");
   const [appearance, setAppearance] = useState<"light" | "dark">("light");
   const embedded = Platform.OS === "web" && initial?.get("embed") === "1";
+  const [sound, setSound] = useState(!embedded);
   const inline = embedded && initial?.get("surface") === "1";
   const measuredHeight = useRef<number | undefined>(undefined);
   useEffect(() => {
@@ -40,6 +41,8 @@ export default function App() {
       }
       if (event.data?.type === "skeuo-theme")
         setAppearance(event.data.dark ? "dark" : "light");
+      if (event.data?.type === "skeuo-preview-sound")
+        setSound(event.data.enabled === true);
     };
     window.addEventListener("message", receive);
     window.parent.postMessage({ type: "skeuo-ready" }, window.location.origin);
@@ -60,7 +63,7 @@ export default function App() {
         }
       >
         <StatusBar style={appearance === "dark" ? "light" : "dark"} />
-        <Preview slug={slug} onHeight={inline ? (height) => {
+        <Preview slug={slug} sound={sound} onHeight={inline ? (height) => {
           measuredHeight.current = height;
           window.parent.postMessage({ type: "skeuo-preview-height", height }, window.location.origin);
         } : undefined} />
@@ -91,7 +94,7 @@ export default function App() {
 }
 const previewPadding = 24;
 
-function Preview({ slug, onHeight }: { slug: string; onHeight?: (height: number) => void }) {
+function Preview({ slug, sound, onHeight }: { slug: string; sound: boolean; onHeight?: (height: number) => void }) {
   const { colors: c } = useSkeuo();
   if (slug === "pocket") return <PocketTemplate />;
   if (slug === "still") return <StillTemplate />;
@@ -117,7 +120,7 @@ function Preview({ slug, onHeight }: { slug: string; onHeight?: (height: number)
             onHeight(Math.ceil(nativeEvent.layout.height + previewPadding * 2));
           } : undefined}
         >
-          <NativeDemo slug={slug} />
+          <NativeDemo slug={slug} sound={sound} />
         </View>
       </ScrollView>
     </View>

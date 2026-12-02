@@ -1,11 +1,20 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { playButtonSound, playKnobTurnSound } from "@/lib/button-sound";
-import { SOUND_KEY } from "@/components/button-sound-effects";
+import { SOUND_KEY, useInterfaceSoundEnabled } from "@/components/button-sound-effects";
 export function PhonePreview({ slug, framed }: { slug: string; framed: boolean }) {
   const iframe = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const [height, setHeight] = useState<number>();
+  const sound = useInterfaceSoundEnabled();
+  useEffect(() => {
+    if (ready && slug === "receipt-printer") {
+      iframe.current?.contentWindow?.postMessage(
+        { type: "skeuo-preview-sound", enabled: sound },
+        window.location.origin,
+      );
+    }
+  }, [ready, slug, sound]);
   useEffect(() => {
     const sendTheme = () => {
       const root = document.documentElement;

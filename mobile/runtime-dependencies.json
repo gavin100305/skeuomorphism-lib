@@ -63,6 +63,14 @@
     "react-native-svg",
     "expo-haptics"
   ],
+  "receipt-printer": [
+    "expo-linear-gradient",
+    "react-native-svg",
+    "expo-haptics",
+    "expo-audio",
+    "expo-file-system",
+    "expo-asset"
+  ],
   "photo-carousel": [
     "react-native-svg",
     "expo-linear-gradient",

@@ -45,6 +45,8 @@ for (const item of catalog) {
     }
   }
   await visit(item.file);
+  // Expo packages can declare broad peer ranges that need an SDK-matched install.
+  for (const peer of item.expoPeerDependencies ?? []) expo.add(peer);
   runtime[item.slug] = [...expo];
   const result = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",

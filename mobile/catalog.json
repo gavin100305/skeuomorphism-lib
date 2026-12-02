@@ -144,6 +144,16 @@
     "example": "<SkeuoVinylPlayer tracks={[{ id: \"side-a\", title: \"Side A\", src: require(\"./side-a.m4a\") }]} />"
   },
   {
+    "slug": "receipt-printer",
+    "name": "Receipt Printer",
+    "group": "Signature",
+    "description": "A thermal printer that feeds custom receipt content and lets you tear off the paper by pulling or tapping.",
+    "file": "skeuo-receipt-printer.tsx",
+    "export": "SkeuoReceiptPrinter",
+    "expoPeerDependencies": ["expo-asset"],
+    "example": "<SkeuoReceiptPrinter label=\"Corner Store receipt printer\" autoPrint sound>\n  <Text>Corner Store</Text>\n  <Text>Coffee · $4.00</Text>\n</SkeuoReceiptPrinter>"
+  },
+  {
     "slug": "photo-carousel",
     "name": "Photo carousel",
     "group": "Signature",
