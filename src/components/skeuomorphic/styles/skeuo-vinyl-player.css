@@ -187,18 +187,34 @@
   transition: transform var(--sk-vinyl-arm-time) cubic-bezier(.42, 0, .25, 1);
 }
 .sk-vinyl-player:is([data-tonearm="hover"], [data-tonearm="down"]) .sk-vinyl-arm {
-  --sk-vinyl-arm-angle: calc(29deg + 15deg * var(--sk-vinyl-arm-progress));
+  --sk-vinyl-arm-angle: var(--sk-vinyl-playing-angle, 29deg);
+}
+.sk-vinyl-player[data-cue-drag] .sk-vinyl-arm {
+  --sk-vinyl-arm-angle: var(--sk-vinyl-drag-angle);
+  transition: none;
 }
 .sk-vinyl-arm-shaft {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: none;
+  cursor: grab;
   position: absolute;
   inset: 0;
-  transform-origin: 50% 0;
-  transform: perspective(42cqw) rotateX(8deg) translateY(-.5cqw);
   filter: drop-shadow(2px 4px 2px #18281f54);
-  transition: transform var(--sk-vinyl-needle-time) ease-in-out, filter var(--sk-vinyl-needle-time) ease-in-out;
+  transition: filter var(--sk-vinyl-needle-time) ease-in-out;
 }
+.sk-vinyl-arm-shaft::before {
+  content: "";
+  position: absolute;
+  inset: 0 -16px -10px;
+}
+.sk-vinyl-arm-shaft:focus-visible { outline: 2px solid var(--sk-accent); outline-offset: 7px; }
+.sk-vinyl-player[data-cue-drag] .sk-vinyl-arm-shaft { cursor: grabbing; }
 .sk-vinyl-player[data-tonearm="down"] .sk-vinyl-arm-shaft {
-  transform: perspective(42cqw) rotateX(0);
   filter: drop-shadow(1px 2px 1px #0b151278);
 }
 .sk-vinyl-tube {

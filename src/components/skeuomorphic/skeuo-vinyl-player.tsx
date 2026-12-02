@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type CSSProperties } from "react";
 import { SkeuoButton } from "./skeuo-button";
 import { SkeuoIcon } from "./skeuo-icons";
 import { SkeuoSlider } from "./skeuo-slider";
@@ -42,6 +42,9 @@ export function SkeuoVinylPlayer({ tracks, ...props }: SkeuoVinylPlayerProps) {
 }
 
 function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoVinylPlayerProps) {
+  const drag = useRef<{ id: number; x: number; y: number; offsetX: number; offsetY: number } | null>(null);
+  const [cueAngle, setCueAngle] = useState<number | null>(null);
+  const [cueStart, setCueStart] = useState(29);
   const audio = useRef<HTMLAudioElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const platter = useRef<HTMLDivElement>(null);
@@ -62,8 +65,8 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
   const [error, setError] = useState(false);
   const track = tracks[index];
   const progress = duration > 0 ? Math.min(1, elapsed / duration) : 0;
-  const needleDown = playing && (phase === "idle" || phase === "lower");
-  const hovering = (phase === "lift" && liftProgress !== null) || (phase === "cue" && playing);
+  const needleDown = cueAngle === null && playing && (phase === "idle" || phase === "lower");
+  const hovering = cueAngle !== null || (phase === "lift" && liftProgress !== null) || (phase === "cue" && playing);
 
   useEffect(() => {
     const media = audio.current;
@@ -110,16 +113,72 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
     });
   }
 
-  function togglePlayback() {
+  function cuePlayback() {
     const media = audio.current;
-    if (!media) return;
-    if (wantsPlayback.current) {
-      stop();
-      return;
-    }
+    if (!media || (wantsPlayback.current && !media.paused)) return;
     if (!media.getAttribute("src")) media.src = track.src;
     else if (media.error) media.load();
     start(media);
+  }
+
+  function togglePlayback() {
+    if (drag.current) return;
+    if (wantsPlayback.current) stop();
+    else cuePlayback();
+  }
+
+  function beginCue(event: PointerEvent<HTMLButtonElement>) {
+    if (changing.current || drag.current || event.button !== 0 || !event.isPrimary) return;
+    const tip = event.currentTarget.querySelector(".sk-vinyl-cartridge")?.getBoundingClientRect();
+    if (!tip) return;
+    drag.current = {
+      id: event.pointerId, x: event.clientX, y: event.clientY,
+      offsetX: tip.left + tip.width / 2 - event.clientX,
+      offsetY: tip.bottom - event.clientY,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    audio.current?.pause();
+    updateCue(event);
+  }
+
+  function updateCue(event: PointerEvent<HTMLButtonElement>) {
+    const held = drag.current;
+    const deck = event.currentTarget.closest(".sk-vinyl-deck")?.getBoundingClientRect();
+    const record = platter.current?.getBoundingClientRect();
+    if (!held || held.id !== event.pointerId || !deck || !record) return false;
+    const x = event.clientX + held.offsetX;
+    const y = event.clientY + held.offsetY;
+    const pivotX = deck.left + deck.width * .85;
+    const pivotY = deck.top + deck.height * .18;
+    const angle = Math.max(-9, Math.min(65, Math.atan2(pivotX - x, y - pivotY) * 180 / Math.PI));
+    setCueAngle(angle);
+    const centerX = record.left + record.width / 2;
+    const centerY = record.top + record.height / 2;
+    const radius = record.width / 2;
+    const armLength = deck.width * .53;
+    const radians = angle * Math.PI / 180;
+    const tipX = pivotX - armLength * Math.sin(radians);
+    const tipY = pivotY + armLength * Math.cos(radians);
+    return { angle, landed: Math.hypot(x - centerX, y - centerY) <= radius &&
+      Math.hypot(tipX - centerX, tipY - centerY) <= radius };
+  }
+
+  function finishCue(event: PointerEvent<HTMLButtonElement>, cancelled = false) {
+    const held = drag.current;
+    if (!held || held.id !== event.pointerId) return;
+    const moved = Math.hypot(event.clientX - held.x, event.clientY - held.y) > 4;
+    const drop = !cancelled && moved && updateCue(event);
+    drag.current = null;
+    setCueAngle(null);
+    if (drop && drop.landed) {
+      setCueStart(drop.angle);
+      cuePlayback();
+    } else if (!cancelled && moved) {
+      setCueStart(29);
+      stop();
+    } else if (wantsPlayback.current) {
+      cuePlayback();
+    }
   }
 
   function moveRecord(slotIndex: number, incoming: boolean, onSettle: () => void) {
@@ -163,7 +222,7 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
 
   function selectTrack(next: number, resume = wantsPlayback.current) {
     const media = audio.current;
-    if (!media || changing.current || next === index) return;
+    if (!media || changing.current || drag.current || next === index) return;
     const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     changing.current = motion;
     pending.current.length = 0;
@@ -184,6 +243,7 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
     else stop();
 
     if (!motion) {
+      setCueStart(29);
       setIndex(next);
       return;
     }
@@ -205,6 +265,7 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
 
     const insertRecord = () => {
       setFlight(undefined);
+      setCueStart(29);
       setIndex(next);
       setPhase("insert");
       moveRecord(next, true, cueRecord);
@@ -231,18 +292,20 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
       aria-label={label}
       className={`sk-vinyl-player ${className}`.trim()}
       data-phase={phase}
+      data-cue-drag={cueAngle !== null ? "" : undefined}
       data-needle={needleDown ? "down" : "up"}
       data-tonearm={hovering ? "hover" : needleDown ? "down" : "rest"}
       data-rack={tracks.length > 1 ? "present" : undefined}
       style={{
-        "--sk-vinyl-arm-progress": phase === "lift" ? liftProgress ?? 0 : progress,
+        "--sk-vinyl-drag-angle": cueAngle === null ? undefined : `${cueAngle}deg`,
+        "--sk-vinyl-playing-angle": `${cueStart + Math.max(0, 44 - cueStart) * (phase === "lift" ? liftProgress ?? 0 : progress)}deg`,
         "--sk-vinyl-needle-time": `${needleTravel}ms`,
         "--sk-vinyl-arm-time": `${armSwing}ms`,
         "--sk-vinyl-flight-time": `${recordTravel}ms`,
       } as CSSProperties}
     >
       <div ref={stage} className="sk-vinyl-stage">
-        <div className="sk-vinyl-deck" aria-hidden="true">
+        <div className="sk-vinyl-deck">
           <span className="sk-vinyl-platter-well" />
           <div className="sk-vinyl-platter">
             <div className="sk-vinyl-disc-carrier" ref={platter} key={track.id} data-in-flight={flight ? "" : undefined}>
@@ -254,10 +317,21 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
           <div className="sk-vinyl-pivot">
             <div className="sk-vinyl-arm">
               <span className="sk-vinyl-counterweight" />
-              <div className="sk-vinyl-arm-shaft">
+              <button
+                type="button"
+                className="sk-vinyl-arm-shaft"
+                aria-label={playing ? "Lift the needle" : "Lower the needle to play"}
+                disabled={phase !== "idle"}
+                onPointerDown={beginCue}
+                onPointerMove={updateCue}
+                onPointerUp={(event) => finishCue(event)}
+                onPointerCancel={(event) => finishCue(event, true)}
+                onLostPointerCapture={(event) => finishCue(event, true)}
+                onClick={(event) => { if (event.detail === 0) togglePlayback(); }}
+              >
                 <span className="sk-vinyl-tube" />
                 <span className="sk-vinyl-cartridge" />
-              </div>
+              </button>
             </div>
           </div>
           <span className="sk-vinyl-lamp" />
@@ -347,7 +421,7 @@ function Turntable({ tracks, label = "Vinyl player", className = "" }: SkeuoViny
         onLoadedMetadata={(event) => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
         onTimeUpdate={(event) => { if (!changing.current) setElapsed(event.currentTarget.currentTime); }}
         onPause={(event) => {
-          if (changing.current || !event.currentTarget.paused || event.currentTarget.ended) return;
+          if (changing.current || drag.current || !event.currentTarget.paused || event.currentTarget.ended) return;
           wantsPlayback.current = false;
           setPlaying(false);
         }}
