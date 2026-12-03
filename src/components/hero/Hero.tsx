@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef } from "react";
 import { playButtonSound } from "@/lib/button-sound";
 import { useInterfaceSoundEnabled } from "../button-sound-effects";
 import { Icon } from "../icons";
-import { HeroArtwork, type BurstTimeline } from "./HeroArtwork";
 import { HeroPieces } from "./HeroPieces";
 import "./hero.css";
 
@@ -13,7 +12,6 @@ export default function Hero() {
   const mat = useRef<HTMLElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const source = useRef<HTMLAnchorElement>(null);
-  const burstRef = useRef<BurstTimeline | null>(null);
   const pressTimer = useRef<number>(0);
   const sound = useInterfaceSoundEnabled();
   const soundRef = useRef(false);
@@ -36,8 +34,10 @@ export default function Hero() {
 
   return (
     <section ref={mat} className="desk-hero" data-burst="pending" aria-labelledby="desk-headline">
-      <HeroArtwork burstRef={burstRef} />
-      <HeroPieces mat={mat} copy={copy} source={source} press={press} burstRef={burstRef} />
+      <div className="desk-woven-plate" aria-hidden="true">
+        <div className="desk-plate-face" />
+      </div>
+      <HeroPieces mat={mat} copy={copy} source={source} press={press} />
       <div className="desk-copy" ref={copy}>
         <div className="desk-intro">
           <h1 id="desk-headline">Interfaces you can<br />almost <em>feel.</em></h1>

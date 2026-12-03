@@ -15,7 +15,6 @@ import { SkeuoSurface } from "../skeuomorphic/skeuo-surface";
 import { SkeuoSwitch } from "../skeuomorphic/skeuo-switch";
 import { SkeuoTabs } from "../skeuomorphic/skeuo-tabs";
 import { Piece, SETTLE } from "./Piece";
-import type { BurstTimeline } from "./HeroArtwork";
 import { placePieces, usePieceLayout, type PieceSpec } from "./usePieceLayout";
 
 // Times are seconds. arcHeight is a fraction of travel, bounce is in pixels, spinRange is in degrees.
@@ -103,10 +102,9 @@ type Props = {
   copy: RefObject<HTMLDivElement | null>;
   source: RefObject<HTMLAnchorElement | null>;
   press: () => void;
-  burstRef: RefObject<BurstTimeline | null>;
 };
 
-export const HeroPieces = memo(function HeroPieces({ mat, copy, source, press, burstRef }: Props) {
+export const HeroPieces = memo(function HeroPieces({ mat, copy, source, press }: Props) {
   const { desk, lock, unlock } = usePieceLayout(mat, copy, source);
   const reduced = useReducedMotion() === true;
   const layer = useRef<HTMLDivElement>(null);
@@ -134,7 +132,6 @@ export const HeroPieces = memo(function HeroPieces({ mat, copy, source, press, b
     lock();
     const lead = quick ? BURST.intro / 3 : BURST.intro;
     const deadline = quick ? BURST.quickDuration + BURST.desktopCount * BURST.stagger * 0.38 + SETTLE : BURST.burstDuration;
-    burstRef.current = { start: performance.now() + lead * 1000, duration: deadline * 1000 };
     scene.setAttribute("data-burst", "running");
     const pressTimer = reduced ? undefined : window.setTimeout(press, lead * 1000);
     const endTimer = window.setTimeout(() => {
@@ -145,7 +142,7 @@ export const HeroPieces = memo(function HeroPieces({ mat, copy, source, press, b
       window.clearTimeout(pressTimer);
       window.clearTimeout(endTimer);
     };
-  }, [seed, quick, reduced, press, mat, lock, unlock, burstRef]);
+  }, [seed, quick, reduced, press, mat, lock, unlock]);
 
   useEffect(() => {
     const element = mat.current;
@@ -195,7 +192,7 @@ export const HeroPieces = memo(function HeroPieces({ mat, copy, source, press, b
   return (
     <div ref={layer} className="desk-pieces" aria-hidden="true">
       {slots.map(({ piece, slot, duration }) => (
-        <Piece key={piece.id} piece={piece} slot={slot} origin={desk.origin} exclusion={desk.copy} duration={duration}
+        <Piece key={piece.id} piece={piece} slot={slot} origin={desk.origin} exclusion={desk.exclusion} duration={duration}
           quick={quick} reduced={reduced} timing={BURST}>
           {specimens.get(piece.id)}
         </Piece>

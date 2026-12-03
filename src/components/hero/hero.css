@@ -1,4 +1,5 @@
 .desk-hero {
+  --desk-plate-size: min(550px, 74vw);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -6,7 +7,7 @@
   align-content: start;
   justify-items: center;
   width: 100%;
-  min-height: clamp(650px, calc(100svh - 88px), 820px);
+  min-height: clamp(760px, calc(100svh - 88px), 860px);
   padding: clamp(200px, 25vh, 250px) 24px 154px;
   color: var(--ink);
 }
@@ -66,6 +67,9 @@
   white-space: nowrap;
 }
 .desk-pieces { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; }
+.desk-hero[data-burst="running"] .desk-pieces {
+  mask-image: radial-gradient(circle at center, transparent calc(var(--desk-plate-size) / 2 + 5px), #000 calc(var(--desk-plate-size) / 2 + 6px));
+}
 .desk-piece-anchor { position: absolute; transform: translate(-50%, -50%); }
 .desk-piece-parallax, .desk-piece-drag, .desk-piece-flight, .desk-piece-shadow { position: absolute; inset: 0; }
 .desk-piece-sample { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; }
@@ -124,42 +128,65 @@
   .desk-piece-anchor[data-dragging] .desk-piece-shadow i { transform: none; opacity: 1; }
 }
 
-.desk-artwork {
+body:has(.desk-hero) {
+  --desk-weave: light-dark(#2017100a, #ffffff12);
+  background-image:
+    repeating-linear-gradient(113deg, transparent 0 3px, var(--desk-weave) 3px 4px, transparent 4px 7px),
+    repeating-linear-gradient(23deg, transparent 0 5px, var(--desk-weave) 5px 6px, transparent 6px 11px);
+}
+
+.desk-woven-plate {
+  --plate-weave: light-dark(#24251e15, #dfe9e625);
+  --plate-rim: light-dark(#ffffff, #ffffff27);
+  --plate-shade: light-dark(#00000019, #000000b3);
   position: absolute;
+  inset: 50% auto auto 50%;
   z-index: 0;
-  inset: -88px 0 -104px;
-  overflow: clip;
+  width: var(--desk-plate-size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
   pointer-events: none;
-  background: linear-gradient(126deg,
-    light-dark(#d2e6da, #192e55) 4%,
-    light-dark(#e6ecf9, #133b38) 30%,
-    transparent 49%,
-    light-dark(#eadbc1, #635044) 73%,
-    light-dark(#d5ebe4, #164b3c) 96%);
-  --foil-center-mask: radial-gradient(ellipse 47% 42% at 50% 48%, transparent 44%, #0009 79%, #000 114%);
-  mask-image: var(--foil-center-mask), linear-gradient(
-    #0003, #0006 88px, #000 188px,
-    #000 calc(100% - 280px), #0008 calc(100% - 172px),
-    #0002 calc(100% - 68px), transparent
-  );
-  mask-composite: intersect;
 }
-.desk-artwork-foil {
-  display: block;
-  width: 100%;
-  height: 100%;
-  color-scheme: inherit;
+.desk-plate-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--plate-rim);
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(113deg, transparent 0 3px, var(--plate-weave) 3px 4px, transparent 4px 7px),
+    repeating-linear-gradient(23deg, transparent 0 5px, var(--plate-weave) 5px 6px, transparent 6px 11px),
+    light-dark(#f5f5f1, #101311);
+  box-shadow:
+    inset 0 24px 35px var(--plate-shade),
+    inset 9px 8px 20px var(--plate-shade),
+    inset -3px -4px 6px var(--plate-rim),
+    0 1px var(--plate-rim),
+    0 6px 15px var(--shadow);
 }
-.desk-artwork[data-foil-ready] { background: none; }
+.desk-plate-face::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--plate-rim);
+  border-radius: inherit;
+  box-shadow: inset 0 5px 10px var(--plate-shade);
+  opacity: .7;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .desk-hero[data-burst="pending"] .desk-artwork { background: none; }
-}
-@media (max-width: 767px) {
-  .desk-artwork {
-    inset-block: -80px -76px;
-    --foil-center-mask: radial-gradient(ellipse 70% 39% at 50% 48%, transparent 44%, #0009 81%, #000 125%);
+  .desk-plate-face { animation: desk-plate-arrive 1.15s cubic-bezier(.22, .65, .2, 1) backwards; }
+  @keyframes desk-plate-arrive {
+    from { scale: .25; opacity: 0; }
+    25% { opacity: 1; }
+    to { scale: 1; opacity: 1; }
   }
 }
+
+@media (max-width: 767px) {
+  .desk-hero { --desk-plate-size: min(94vw, 400px); }
+}
 @media (forced-colors: active) {
-  .desk-artwork { display: none; }
+  body:has(.desk-hero) { background-image: none; }
+  .desk-woven-plate { display: none; }
+  .desk-hero[data-burst="running"] .desk-pieces { mask-image: none; }
 }

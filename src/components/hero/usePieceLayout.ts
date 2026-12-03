@@ -6,7 +6,7 @@ export type Desk = {
   height: number;
   pageX: number;
   pageY: number;
-  copy: Bounds;
+  exclusion: Bounds;
   origin: { x: number; y: number };
   seed: number;
   repeat: boolean;
@@ -54,6 +54,7 @@ export function usePieceLayout(
     const stage = mat.current;
     const content = copy.current;
     const source = key.current;
+    const plate = stage.querySelector(".desk-woven-plate");
     const seed = crypto.getRandomValues(new Uint32Array(1))[0];
     let repeat = false;
     try { repeat = sessionStorage.getItem("skeuo-desk-seen") === "yes"; } catch {}
@@ -64,9 +65,16 @@ export function usePieceLayout(
     const measure = () => {
       const frame = stage.getBoundingClientRect();
       const safe = content.getBoundingClientRect();
+      const plateRect = plate?.getBoundingClientRect();
+      const plateBounds = plateRect?.width ? plateRect : safe;
+      const exclusion = {
+        left: Math.min(safe.left - 12, plateBounds.left - 16) - frame.left,
+        top: Math.min(safe.top - 12, plateBounds.top - 16) - frame.top,
+        right: Math.max(safe.right + 12, plateBounds.right + 16) - frame.left,
+        bottom: Math.max(safe.bottom + 12, plateBounds.bottom + 16) - frame.top,
+      };
       const button = source.getBoundingClientRect();
-      const measurement = [frame.width, frame.height, safe.left - frame.left, safe.top - frame.top,
-        safe.width, safe.height].join(",");
+      const measurement = [frame.width, frame.height, ...Object.values(exclusion)].join(",");
       if (measurement === lastMeasurement) return;
       lastMeasurement = measurement;
       setDesk({
@@ -74,12 +82,7 @@ export function usePieceLayout(
         height: frame.height,
         pageX: frame.left + window.scrollX,
         pageY: frame.top + window.scrollY,
-        copy: {
-          left: safe.left - frame.left - 12,
-          top: safe.top - frame.top - 12,
-          right: safe.right - frame.left + 12,
-          bottom: safe.bottom - frame.top + 12,
-        },
+        exclusion,
         origin: { x: button.left - frame.left + button.width / 2, y: button.top - frame.top + button.height / 2 },
         seed,
         repeat,
@@ -103,6 +106,7 @@ export function usePieceLayout(
       }, 140);
     });
     [stage, content].forEach((element) => observer.observe(element));
+    if (plate) observer.observe(plate);
     return () => {
       active = false;
       pending.current = null;
@@ -128,22 +132,22 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 export function placePieces(
   desk: Desk, pieces: readonly PieceSpec[], spread: number, stagger: number, spinRange: readonly [number, number],
 ) {
-  const { width, height, copy, seed } = desk;
+  const { width, height, exclusion, seed } = desk;
   const mobile = width < 768;
   const random = seededRandom(seed);
   const occupied: { x: number; y: number; halfW: number; halfH: number }[] = [];
   const placed = pieces.map((piece) => {
     const horizontal = { left: mobile ? 12 : 30, right: width - (mobile ? 12 : 30) };
-    const bottom = { top: copy.bottom + 8, bottom: height - 36 };
+    const bottom = { top: exclusion.bottom + 8, bottom: height - 36 };
     const side = { top: 46, bottom: height - 36 };
     const sideBands = {
-      left: { ...side, left: horizontal.left, right: copy.left - 8 },
-      right: { ...side, left: copy.right + 8, right: horizontal.right },
-      top: { top: 26, bottom: copy.top - 10, left: copy.left, right: copy.right },
-      bottom: { ...bottom, left: copy.left - 4, right: copy.right + 4 },
+      left: { ...side, left: horizontal.left, right: exclusion.left - 8 },
+      right: { ...side, left: exclusion.right + 8, right: horizontal.right },
+      top: { top: 26, bottom: exclusion.top - 10, left: exclusion.left, right: exclusion.right },
+      bottom: { ...bottom, left: exclusion.left - 4, right: exclusion.right + 4 },
     };
     const area = mobile
-      ? { ...horizontal, ...(piece.mobile?.[1] === "top" ? { top: 23, bottom: copy.top - 6 } : bottom) }
+      ? { ...horizontal, ...(piece.mobile?.[1] === "top" ? { top: 23, bottom: exclusion.top - 6 } : bottom) }
       : sideBands[piece.band];
     const [u, v] = mobile ? [piece.mobile?.[0] ?? piece.anchor[0], 0.5] : piece.anchor;
     const angle = (random() < 0.5 ? -1 : 1) * (4 + random() * 10);
