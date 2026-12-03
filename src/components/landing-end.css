@@ -1,0 +1,80 @@
+.landing-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px 40px;
+  padding-block: clamp(28px, 5vw, 62px) clamp(36px, 6vw, 76px);
+}
+.landing-next-copy h2 {
+  max-width: 19ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(34px, 5.1vw, 68px);
+  font-weight: 590;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.landing-next-copy p {
+  max-width: 46ch;
+  margin: 12px 0 0;
+  color: var(--site-muted);
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.55;
+}
+.landing-next-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.landing-next-actions .tactile { font-size: 14px; }
+.landing-next-expo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--site-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.landing-next-expo:hover { color: var(--ink); }
+
+.landing-footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+.landing-footer-main nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.landing-footer-group { display: grid; justify-items: start; align-content: start; gap: 9px; }
+.landing-footer-group h2 { margin: 0 0 3px; font-size: 14px; font-weight: 650; }
+.landing-footer-group a, .landing-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--site-muted);
+  font-size: 13px;
+}
+.landing-footer-group a:hover, .landing-back-top:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.landing-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 15px 24px;
+  border-top: 1px solid var(--line);
+}
+.landing-back-top { min-height: 40px; }
+
+@media (max-width: 650px) {
+  .landing-next, .landing-footer-main { grid-template-columns: minmax(0, 1fr); }
+}
