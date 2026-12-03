@@ -1,8 +1,14 @@
 import Landing from "@/components/landing";
 import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
 
+const homepageTitle = `${siteName} — Component Library for React & Expo`;
+const homepageMetadata = pageMetadata("/", homepageTitle, siteDescription);
+
 export const metadata = {
-  ...pageMetadata("/", "Tactile React and React Native components", siteDescription),
+  ...homepageMetadata,
+  title: { absolute: homepageTitle },
+  openGraph: { ...homepageMetadata.openGraph, title: homepageTitle },
+  twitter: { ...homepageMetadata.twitter, title: homepageTitle },
   verification: { google: "GSZWHl9hHUdTvrFxZEAA9RZzU0CgyjOAbVwzDblWvZQ" },
 };
 
