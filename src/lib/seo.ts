@@ -6,8 +6,8 @@ export const siteDescription =
   "Explore tactile React and React Native components, interactive previews, and ready-to-use website and Expo templates.";
 
 export const socialImage = {
-  url: "/opengraph-image",
-  alt: "Skeuomorphism UI. Tactile components for React and React Native.",
+  url: "/opengraph-image.png",
+  alt: "Skeuomorphism UI. Interfaces you can almost feel. Tactile components for React and Expo.",
   width: 1200,
   height: 630,
 };
